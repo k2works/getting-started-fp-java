@@ -9,6 +9,9 @@
 
   <ItemGroup>
     <Compile Include="Ch01/BooksTests.fs" />
+    <Compile Include="Ch02/CatalogTests.fs" />
+    <Compile Include="Ch03/BookshelfTests.fs" />
+    <Compile Include="Ch04/InventoryTests.fs" />
   </ItemGroup>
 
   <ItemGroup>
