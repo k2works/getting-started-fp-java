@@ -17,6 +17,8 @@
     <Compile Include="Ch07/LazinessTests.fs" />
     <Compile Include="Ch08/RecursionTests.fs" />
     <Compile Include="Ch09/ShoppingTests.fs" />
+    <Compile Include="Ch10/LookupTests.fs" />
+    <Compile Include="Ch11/RefactoringTests.fs" />
   </ItemGroup>
 
   <ItemGroup>
