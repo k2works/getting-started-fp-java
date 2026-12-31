@@ -12,6 +12,8 @@
     <Compile Include="Ch02/CatalogTests.fs" />
     <Compile Include="Ch03/BookshelfTests.fs" />
     <Compile Include="Ch04/InventoryTests.fs" />
+    <Compile Include="Ch05/DesignTests.fs" />
+    <Compile Include="Ch06/ResourcesTests.fs" />
   </ItemGroup>
 
   <ItemGroup>

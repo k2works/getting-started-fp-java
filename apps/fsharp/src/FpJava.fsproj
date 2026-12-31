@@ -10,6 +10,8 @@
     <Compile Include="Ch02/Catalog.fs" />
     <Compile Include="Ch03/Bookshelf.fs" />
     <Compile Include="Ch04/Inventory.fs" />
+    <Compile Include="Ch05/Design.fs" />
+    <Compile Include="Ch06/Resources.fs" />
   </ItemGroup>
 
 </Project>
