@@ -1,15 +1,15 @@
 ---
 type: Plan
 title: "Java による関数型プログラミング 執筆計画"
-description: "書籍『Java による関数型プログラミング 改訂 2 版』の章立てに沿い、Java を主役に Kotlin・Scala・Haskell・Clojure・F# を比較する全 13 章の連載の執筆計画"
+description: "書籍『Java による関数型プログラミング 改訂 2 版』の章立てに沿い、Java を主役に Kotlin・Scala・Haskell・Clojure・F#・Rust を比較する全 13 章の連載の執筆計画"
 tags: [plan]
 status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-31T06:18:18Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-31T06:20:11Z }
 ---
 
 # Java による関数型プログラミング 執筆計画
 
-『Java による関数型プログラミング 改訂 2 版』の章立てに沿って、Java を主役に、Kotlin・Scala・Haskell・Clojure・F# の実装を比較として添える全 13 章の連載を執筆する計画です。コードを TDD で書き、テストが通ってから記事を書きます。
+『Java による関数型プログラミング 改訂 2 版』の章立てに沿って、Java を主役に、Kotlin・Scala・Haskell・Clojure・F#・Rust の実装を比較として添える全 13 章の連載を執筆する計画です。コードを TDD で書き、テストが通ってから記事を書きます。
 
 ## 1. 概要
 
@@ -18,10 +18,10 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-31T06:18:18Z }
 | 項目 | 内容 |
 | :--- | :--- |
 | 主軸 | 書籍の目次（全 13 章と付録 A・B）と Java の実装 |
-| 比較対象 | Kotlin・Scala・Haskell・Clojure・F# の 5 言語 |
+| 比較対象 | Kotlin・Scala・Haskell・Clojure・F#・Rust の 6 言語 |
 | 記事 | 16 本（目次 1、章 13、付録 1、総合比較 1） |
 | 1 章の規模 | 600〜900 行（Java 6 割、比較 3 割、まとめと演習 1 割） |
-| サンプルコード | `apps/java`・`apps/kotlin`・`apps/scala`・`apps/haskell`・`apps/clojure`・`apps/fsharp` |
+| サンプルコード | `apps/java`・`apps/kotlin`・`apps/scala`・`apps/haskell`・`apps/clojure`・`apps/fsharp`・`apps/rust` |
 | 参考にする構成 | [grokkingfp-excersice](https://k2works.github.io/grokkingfp-excersice/) の言語別記事と 12 言語統合比較 |
 
 ### 読者とゴール
@@ -57,7 +57,7 @@ grokkingfp の連載は Option・Either・IO などの **概念** を軸に、12
 
 ### 共通の題材
 
-全章を **オンライン書店** の題材で統一します。`Book`（書名・著者・価格・分類・タグ・評価・在庫）を中心にした小さなドメインを 6 言語で共有すると、章をまたいで読みやすく、言語間の差も見えやすくなります。
+全章を **オンライン書店** の題材で統一します。`Book`（書名・著者・価格・分類・タグ・評価・在庫）を中心にした小さなドメインを 7 言語で共有すると、章をまたいで読みやすく、言語間の差も見えやすくなります。
 
 ## 3. 比較対象の言語
 
@@ -68,10 +68,11 @@ grokkingfp の連載は Option・Either・IO などの **概念** を軸に、12
 | Haskell | 純粋で、遅延評価が既定 | 副作用の分離、遅延、型クラス |
 | Clojure | 同じ JVM で動く動的型付けの Lisp | データ中心の設計、永続データ構造、`recur` |
 | F# | ML 系で、パイプラインと判別共用体が中心 | `\|>` とメソッドチェーン、`Result` と例外 |
+| Rust | 所有権と借用で、ガベージコレクションなしに安全な関数型スタイルを実現している | イテレータの遅延とゼロコスト抽象化、`Option`・`Result` と `?`、可変状態の共有を型で防ぐ仕組み |
 
-- **Kotlin** は k2works の指定で加えました
+- **Kotlin** と **Rust** は k2works の指定で加えました
 - **Elixir** を外したのは、並行処理（OTP）に強みがあり、本書の題材では動的型付けの比較が Clojure と重なるためです
-- **Rust・TypeScript** などのマルチパラダイム言語は外しました。grokkingfp の記事へのリンクで補います
+- **TypeScript・C#** などその他のマルチパラダイム言語は外しました。grokkingfp の記事へのリンクで補います
 
 言語を増減する場合は、Bolt 1 に着手する前に決めます。後から足すと、書き終えた全章の比較節に手が入ります。
 
@@ -85,6 +86,7 @@ grokkingfp の連載は Option・Either・IO などの **概念** を軸に、12
 | Haskell | GHC 9.12、cabal 3.18 | Hspec | `containers`、並列の章だけ `async` |
 | Clojure | Clojure CLI 1.12 | `clojure.test` | 標準ライブラリだけ |
 | F# | .NET 10 SDK | xUnit | 標準ライブラリだけ |
+| Rust | Rust 1.99（edition 2024） | 標準の `cargo test` | 標準ライブラリを優先し、並列の章だけ `rayon` |
 
 - 版は `flake.lock` が固定している nixpkgs で確認した値です（.NET を除く）。テストライブラリの版は Bolt 1 で最新の安定版を確かめて固定します
 - `ops/nix/environments/dotnet/shell.nix` の `dotnet-sdk` は 8.0 系で、.NET 8 は 2026 年 11 月にサポートが終わっています。Bolt 1 で `dotnet-sdk_10` に変えます
@@ -101,14 +103,15 @@ apps/
 ├── scala/     src/main/scala/ch01〜、src/test/scala/ch01〜
 ├── haskell/   src/Ch01〜、test/Ch01〜
 ├── clojure/   src/ch01〜、test/ch01〜
-└── fsharp/    src/Ch01〜、tests/Ch01〜
+├── fsharp/    src/Ch01〜、tests/Ch01〜
+└── rust/      src/ch01〜（単体テストは同じファイルの tests モジュール）
 
 docs/article/fp-java/
 ├── index.md             目次と読み方
 ├── writing-plan.md      本書
 ├── ch01.md 〜 ch13.md   各章
 ├── appendix.md          関数型インタフェースと構文の対応表
-└── comparison.md        6 言語の総合比較
+└── comparison.md        7 言語の総合比較
 ```
 
 ## 6. 章ごとの計画
@@ -121,7 +124,7 @@ docs/article/fp-java/
 | :--- | :--- |
 | 学ぶこと | 命令型から宣言型へ、`filter`・`map`・`reduce`、高階関数、関数型インタフェース |
 | 題材 | 評価 4 以上の本のレビュー件数を合計する。`for` 文から Stream へ |
-| 比較の焦点 | 同じパイプラインを 6 言語で書く。関数は値か、インタフェースの実装か。Kotlin の関数型 `(T) -> R` と SAM 変換 |
+| 比較の焦点 | 同じパイプラインを 7 言語で書く。関数は値か、インタフェースの実装か。Kotlin の関数型 `(T) -> R` と SAM 変換、Rust の `Fn`・`FnMut`・`FnOnce` |
 | 参照コード | `introduction` |
 
 ### 第 2 章 コレクションを使う（2.1〜2.11）
@@ -130,7 +133,7 @@ docs/article/fp-java/
 | :--- | :--- |
 | 学ぶこと | 反復、変換、検索、`dropWhile`・`takeWhile`、述語の再利用、クロージャー、`Optional`、集約、結合 |
 | 題材 | 書名カタログの一覧・検索・連結 |
-| 比較の焦点 | Stream を開いて閉じる Java と、コレクションを直接変換する 5 言語。`Function` を返す関数とカリー化。`Optional` と nullable 型（Kotlin）・`Option`・`Maybe`・`nil` |
+| 比較の焦点 | Stream を開いて閉じる Java と、コレクションを直接変換する言語。`Function` を返す関数とカリー化。`Optional` と nullable 型（Kotlin）・`Option`・`Maybe`・`nil`。`collect` で閉じる点が Stream に近い Rust のイテレータ |
 | 参照コード | `collections` |
 
 ### 第 3 章 文字列、コンパレーター、フィルター（3.1〜3.9）
@@ -139,7 +142,7 @@ docs/article/fp-java/
 | :--- | :--- |
 | 学ぶこと | `chars`、`Comparator` の合成、`collect` と `Collectors`、ファイル一覧、`flatMap`、変更の監視 |
 | 題材 | ISBN-13 のチェックディジット検証、本の複数キーの並べ替え、分類ごとの集計、原稿ディレクトリの走査 |
-| 比較の焦点 | `thenComparing` と `compareBy`・`thenBy`（Kotlin）・`Ordering`（Scala）・`Ord` と `comparing`（Haskell）・`juxt`（Clojure）・タプルのキー（F#） |
+| 比較の焦点 | `thenComparing` と `compareBy`・`thenBy`（Kotlin）・`Ordering`（Scala）・`Ord` と `comparing`（Haskell）・`juxt`（Clojure）・タプルのキー（F#）・`cmp` と `then_with`（Rust） |
 | 参照コード | `compare` |
 
 ### 第 4 章 データの変換（4.1〜4.9）
@@ -148,7 +151,7 @@ docs/article/fp-java/
 | :--- | :--- |
 | 学ぶこと | 統計値、`map` と `flatMap` の選択、`anyMatch`・`allMatch`、`partitioningBy`、`counting`、`flatMapping`・`filtering`、`teeing` |
 | 題材 | 本とタグの多対多、価格の統計、在庫の有無による分割、最安値と最高値の同時集計 |
-| 比較の焦点 | 下流の `Collector` を組み立てる Java と、`Map` を続けて変換する 5 言語。`teeing` と畳み込みの組。Kotlin の `groupBy`・`partition` |
+| 比較の焦点 | 下流の `Collector` を組み立てる Java と、`Map` を続けて変換する言語。`teeing` と畳み込みの組。Kotlin の `groupBy`・`partition`、`fold` で `HashMap` を組み立てる Rust |
 | 参照コード | `transforming` |
 
 ### 第 5 章 ラムダ式を使った設計（5.1〜5.6）
@@ -157,7 +160,7 @@ docs/article/fp-java/
 | :--- | :--- |
 | 学ぶこと | 関心の分離、委譲、デコレーション、デフォルトメソッド、流れるインタフェース |
 | 題材 | 集計条件の差し替え、価格取得の委譲とスタブ、値引き規則の合成、通知手段、検索条件のビルダー |
-| 比較の焦点 | Strategy や Decorator が「ただの関数」と関数合成（`andThen`・`.`・`comp`・`>>`）になる様子。デフォルトメソッドと trait・型クラス。Kotlin の `by` による委譲と、レシーバ付きラムダによる DSL |
+| 比較の焦点 | Strategy や Decorator が「ただの関数」と関数合成（`andThen`・`.`・`comp`・`>>`）になる様子。デフォルトメソッドと trait・型クラス。Kotlin の `by` による委譲と、レシーバ付きラムダによる DSL、Rust のジェネリクスと `Box<dyn Fn>` |
 | 参照コード | `designing` |
 
 ### 第 6 章 リソースを扱う（6.1〜6.5）
@@ -166,7 +169,7 @@ docs/article/fp-java/
 | :--- | :--- |
 | 学ぶこと | `AutoCloseable`、EAM（Execute Around Method）パターン、ロックの管理、例外のテスト |
 | 題材 | 売上 CSV の書き出し、在庫の引き当てのロック |
-| 比較の焦点 | EAM と `use`・`withLock`（Kotlin）・`Using`（Scala）・`bracket`（Haskell）・`with-open`（Clojure）・`use`（F#）。ロックと STM |
+| 比較の焦点 | EAM と `use`・`withLock`（Kotlin）・`Using`（Scala）・`bracket`（Haskell）・`with-open`（Clojure）・`use`（F#）・`Drop`（Rust）。ロックと STM、データをロックの中に入れる Rust の `Mutex<T>` |
 | 参照コード | `resources` |
 
 ### 第 7 章 遅延させる（7.1〜7.5）
@@ -175,7 +178,7 @@ docs/article/fp-java/
 | :--- | :--- |
 | 学ぶこと | `Supplier` による初期化の遅延、遅延評価、Stream の遅延、無限ストリーム |
 | 題材 | 生成の重い推薦エンジン、定期購読の配本日、コラッツ数列 |
-| 比較の焦点 | 遅延を自分で組み立てる Java と、既定で遅延する Haskell。`by lazy`（Kotlin）・`lazy val`・`delay`・`lazy`。使い捨ての Stream と再利用できる遅延列 |
+| 比較の焦点 | 遅延を自分で組み立てる Java と、既定で遅延する Haskell。`by lazy`（Kotlin）・`lazy val`・`delay`・`lazy`・`LazyLock`（Rust）。使い捨ての Stream と再利用できる遅延列 |
 | 参照コード | `lazy` |
 
 ### 第 8 章 再帰処理の最適化（8.1〜8.3）
@@ -184,7 +187,7 @@ docs/article/fp-java/
 | :--- | :--- |
 | 学ぶこと | スタックあふれ、トランポリンによる末尾呼び出し、メモ化 |
 | 題材 | 長い取引履歴の残高計算、図書カードの最少枚数の払い出し |
-| 比較の焦点 | トランポリンを自作する Java と、`tailrec`（Kotlin）・`@tailrec`（Scala）・`recur`・末尾呼び出し。Haskell の遅延とサンクの蓄積、遅延データ構造によるメモ化 |
+| 比較の焦点 | トランポリンを自作する Java と、`tailrec`（Kotlin）・`@tailrec`（Scala）・`recur`・末尾呼び出し。末尾呼び出しの最適化が保証されない（`become` は未安定）Rust ではループや `fold` に直す。Haskell の遅延とサンクの蓄積、遅延データ構造によるメモ化 |
 | 参照コード | `recur` |
 
 ### 第 9 章 ラムダ式で関数合成（9.1〜9.4）
@@ -193,7 +196,7 @@ docs/article/fp-java/
 | :--- | :--- |
 | 学ぶこと | 関数合成、MapReduce、並列化とその条件 |
 | 題材 | 複数の店の在庫照会から、予算内で最も高い本を選ぶ。照会の遅延は関数の注入で再現する |
-| 比較の焦点 | `parallelStream` と `async`・`awaitAll`（Kotlin のコルーチン）・`Future`・`mapConcurrently`・`pmap`・`Array.Parallel`。並列化しても結果が変わらない条件（結合律と純粋性） |
+| 比較の焦点 | `parallelStream` と `async`・`awaitAll`（Kotlin のコルーチン）・`Future`・`mapConcurrently`・`pmap`・`Array.Parallel`・`par_iter`（Rust の `rayon`）。並列化しても結果が変わらない条件（結合律と純粋性） |
 | 参照コード | `applying` |
 
 ### 第 10 章 エラー処理（10.1〜10.7）
@@ -202,7 +205,7 @@ docs/article/fp-java/
 | :--- | :--- |
 | 学ぶこと | 検査例外と Stream の相性、エラーを値として扱う、sealed interface、下流での対処 |
 | 題材 | ISBN から書誌情報を引く処理。外部 API は使わず、失敗するスタブで再現する |
-| 比較の焦点 | 自作の `Result` 型と `runCatching`（Kotlin）・`Try`・`Either`・`Result`。Clojure の `ex-info` とデータで表すエラー |
+| 比較の焦点 | 自作の `Result` 型と `runCatching`（Kotlin）・`Try`・`Either`・`Result`。Clojure の `ex-info` とデータで表すエラー。Rust の `?` と、`collect` で `Result` をまとめる方法 |
 | 参照コード | `exceptionhandling`、`codewitherror` |
 
 ### 第 11 章 関数型スタイルへのリファクタリング（11.1〜11.11）
@@ -220,7 +223,7 @@ docs/article/fp-java/
 | :--- | :--- |
 | 学ぶこと | 短いラムダ式、メソッド参照、パイプラインの整形、`filter` の分割、命名、型推論、副作用の排除 |
 | 題材 | 読みにくいパイプラインを 1 項目ずつ直す（悪い例もテストで結果を固定する） |
-| 比較の焦点 | 言語ごとの慣用句の対応表。可変状態の捕捉を、どの言語がコンパイル時に防ぐか（Kotlin は `var` の捕捉を許す） |
+| 比較の焦点 | 言語ごとの慣用句の対応表。可変状態の捕捉を、どの言語がコンパイル時に防ぐか（Kotlin は `var` の捕捉を許し、Rust は借用規則で制限する） |
 | 参照コード | `idioms` |
 
 ### 第 13 章 すべてをまとめて（13.1〜13.3）
@@ -229,14 +232,14 @@ docs/article/fp-java/
 | :--- | :--- |
 | 学ぶこと | 続けるためのプラクティス、性能の考え方、導入の進め方 |
 | 題材 | 第 1〜12 章の部品を組み合わせた売上レポート。逐次・Stream・並列の計測 |
-| 比較の焦点 | 同じレポートを 6 言語で完成させる。計測は Java の中の比較に限り、言語間の速さは比べない |
+| 比較の焦点 | 同じレポートを 7 言語で完成させる。計測は Java の中の比較に限り、言語間の速さは比べない |
 | 参照コード | `bring` |
 
 ### 付録と総合比較
 
 | 記事 | 内容 |
 | :--- | :--- |
-| `appendix.md` | 付録 A・B に対応。`Consumer`・`Supplier`・`Predicate`・`Function` とラムダ式の構文を、5 言語の書き方と並べた早見表 |
+| `appendix.md` | 付録 A・B に対応。`Consumer`・`Supplier`・`Predicate`・`Function` とラムダ式の構文を、6 言語の書き方と並べた早見表 |
 | `comparison.md` | 全 13 章の比較節から、Java が得意な点と補うべき点、言語ごとの選択指針をまとめる |
 
 ## 7. 章の構成（テンプレート）
@@ -245,16 +248,16 @@ docs/article/fp-java/
 # 第 N 章 <題名>
 N.0 この章の地図         図、書籍の節との対応表、前提
 N.1〜 Java で書く        節ごとに「失敗するテスト → 最小の実装 → 整理」と実行結果
-比較: 5 言語ではこう書く  共通の本質 → 代表 2 言語を本文、残りは <details>
+比較: 6 言語ではこう書く  共通の本質 → 代表 2 言語を本文、残りは <details>
 比較から見えること       対応表、Java で同じ効果を得る方法、選択指針
 まとめ                   要点と次章の予告
 演習問題                 2〜3 問。解答は <details>
-実行方法                 6 言語のテスト実行コマンド
+実行方法                 7 言語のテスト実行コマンド
 ```
 
-- 代表の 2 言語は、その章で Java との差が最も大きいものを選びます。5 言語すべてのコードは必ず載せます
+- 代表の 2 言語は、その章で Java との差が最も大きいものを選びます。6 言語すべてのコードは必ず載せます
 - 図は PlantUML で描きます
-- 比較はその章の要点となる 1〜3 例に絞り、Java の全例を 5 言語へ直訳しません
+- 比較はその章の要点となる 1〜3 例に絞り、Java の全例を 6 言語へ直訳しません
 
 ## 8. 執筆の進め方
 
@@ -271,8 +274,8 @@ repeat
   :Refactor: テストを通したまま整える;
 repeat while (テストリストが残っている？) is (はい)
 ->いいえ;
-:比較する例を選び、5 言語で同じサイクルを回す;
-:6 言語の全テストを通す;
+:比較する例を選び、6 言語で同じサイクルを回す;
+:7 言語の全テストを通す;
 :実装をコミット;
 :実行結果を取り、記事を書く;
 :記事のコードと出力を実装と照合;
@@ -284,7 +287,7 @@ stop
 ### 守ること
 
 1. **テストが通るまで記事を書かない。** 記事の都合でコードを変えるときも、テストから直す
-2. **6 言語で同じ入力と期待値を使う。** 差が書き方だけに現れるようにする
+2. **7 言語で同じ入力と期待値を使う。** 差が書き方だけに現れるようにする
 3. **コードを手で写さない。** 記事のコードブロックに出典のパスと範囲名を書き、照合スクリプトが実装との一致を検査する
 4. **数値と出力は実行して得たものだけを載せる**
 5. **コミットは実装（`feat`）と記事（`docs`）に分ける**
@@ -292,7 +295,7 @@ stop
 
 ### 章の完了条件
 
-- [ ] 6 言語のテストがすべて通る
+- [ ] 7 言語のテストがすべて通る
 - [ ] 記事のコードと出力が実装と一致する（機械検査）
 - [ ] 書籍の節との対応表に漏れがない
 - [ ] 書籍のコード・文章の転載がない
@@ -322,7 +325,7 @@ b5 --> b6
 
 | Bolt | 届けるもの | 完了条件 | 状態 |
 | :--- | :--- | :--- | :--- |
-| 1 | 6 言語の雛形、照合スクリプト、CI、目次、第 1 章 | 6 言語のテストと照合が CI で通り、第 1 章が公開サイトで読める | 未着手 |
+| 1 | 7 言語の雛形、照合スクリプト、CI、目次、第 1 章 | 7 言語のテストと照合が CI で通り、第 1 章が公開サイトで読める | 未着手 |
 | 2 | 第 2〜4 章（データを扱う） | 章の完了条件。第 1 章の指摘を型に反映 | 未着手 |
 | 3 | 第 5〜6 章（設計とリソース） | 章の完了条件 | 未着手 |
 | 4 | 第 7〜9 章（遅延・再帰・合成） | 章の完了条件。並列のテストが安定して通る | 未着手 |
@@ -336,15 +339,16 @@ Bolt 1 はウォーキングスケルトンです。第 1 章を 1 本通して�
 | リスク | 対策 |
 | :--- | :--- |
 | 自作の題材が書籍のコードに似すぎる | 参照コードを閉じてからテストを書く。章の完了条件で確認する |
-| 6 言語分の実装で 1 章が重くなる | 比較は 1〜3 例に限る。超えるときは比較例を減らし、Java は減らさない |
+| 7 言語分の実装で 1 章が重くなる | 比較は 1〜3 例に限る。超えるときは比較例を減らし、Java は減らさない |
+| 比較の節が Java の解説より長くなる | 本文に載せるのは代表 2 言語だけとし、残り 4 言語は折りたたむ |
 | 比較が Java の直訳になる | 各言語の慣用的な書き方を公式文書で確かめ、直訳との差を本文で説明する |
 | 並列や遅延のテストが不安定になる | 所要時間でなく、呼び出し回数・順序・結果を検証する |
-| 6 言語の CI が遅い | 言語ごとに並列のジョブにし、変更のあった言語だけを動かす |
+| 7 言語の CI が遅い | 言語ごとに並列のジョブにし、変更のあった言語だけを動かす |
 
 ## 11. 承認が必要なこと
 
 | # | 項目 | 計画での前提 |
 | :--- | :--- | :--- |
 | 1 | サンプルコードの扱い | 書籍のコードは載せず、自作の題材で書く |
-| 2 | 比較対象の言語（Kotlin は指定済み） | Kotlin・Scala・Haskell・Clojure・F# |
-| 3 | Bolt 1 での新規作成 | `apps/` の 6 プロジェクト、テスト用 CI、照合スクリプト、Kotlin 用の Nix 環境、JDK 25・Gradle 9・.NET 10 への変更 |
+| 2 | 比較対象の言語（Kotlin と Rust は指定済み） | Kotlin・Scala・Haskell・Clojure・F#・Rust |
+| 3 | Bolt 1 での新規作成 | `apps/` の 7 プロジェクト、テスト用 CI、照合スクリプト、Kotlin 用の Nix 環境、JDK 25・Gradle 9・.NET 10 への変更 |

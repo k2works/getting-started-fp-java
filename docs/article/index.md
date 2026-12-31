@@ -6,7 +6,7 @@
 
 | シリーズ | テーマ | 状況 |
 |------|------|------|
-| Java による関数型プログラミング | Java を主役に、Kotlin・Scala・Haskell・Clojure・F# と比較しながら学ぶ関数型スタイル | [執筆計画](./fp-java/writing-plan.md)を作成済み |
+| Java による関数型プログラミング | Java を主役に、Kotlin・Scala・Haskell・Clojure・F#・Rust と比較しながら学ぶ関数型スタイル | [執筆計画](./fp-java/writing-plan.md)を作成済み |
 
 ## 他のリポジトリの連載
 
