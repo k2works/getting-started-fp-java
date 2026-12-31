@@ -7,6 +7,7 @@ repositories {
 }
 
 dependencies {
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
     testImplementation("io.kotest:kotest-runner-junit5:6.3.0")
     testImplementation("io.kotest:kotest-assertions-core:6.3.0")
 }

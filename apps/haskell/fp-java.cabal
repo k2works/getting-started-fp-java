@@ -6,7 +6,7 @@ build-type:         Simple
 common shared
     default-language: GHC2021
     ghc-options:      -Wall -Werror
-    build-depends:    base, containers, stm
+    build-depends:    async, base, containers, stm
 
 library
     import:           shared
@@ -17,6 +17,9 @@ library
                       Ch04.Inventory
                       Ch05.Design
                       Ch06.Resources
+                      Ch07.Laziness
+                      Ch08.Recursion
+                      Ch09.Shopping
 
 test-suite spec
     import:             shared
@@ -29,5 +32,8 @@ test-suite spec
                         Ch04.InventorySpec
                         Ch05.DesignSpec
                         Ch06.ResourcesSpec
+                        Ch07.LazinessSpec
+                        Ch08.RecursionSpec
+                        Ch09.ShoppingSpec
     build-depends:      fp-java, directory, hspec ^>=2.11
     build-tool-depends: hspec-discover:hspec-discover ^>=2.11

@@ -94,6 +94,9 @@ nav:
           - 第 4 章 データの変換: article/fp-java/ch04.md
           - 第 5 章 ラムダ式を使った設計: article/fp-java/ch05.md
           - 第 6 章 リソースを扱う: article/fp-java/ch06.md
+          - 第 7 章 遅延させる: article/fp-java/ch07.md
+          - 第 8 章 再帰処理の最適化: article/fp-java/ch08.md
+          - 第 9 章 ラムダ式で関数合成: article/fp-java/ch09.md
           - 執筆計画: article/fp-java/writing-plan.md
   - リファレンス:
       - 概要: reference/index.md
