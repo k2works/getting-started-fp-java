@@ -26,6 +26,26 @@
 
 環境変数は `.env.example` の OKF セクションを参照してください。プロジェクト固有の運用コマンドは各プロジェクトの `index.md` に記載します。
 
+### 記事とサンプルコード
+
+記事のコードは、直前の `<!-- source: パス#範囲 -->` が指す実装から取り込みます。実装側は `#region 範囲` と `#endregion` で囲みます。
+
+| コマンド | 概要 |
+| :--- | :--- |
+| `npm run article:sync` | 記事のコードブロックを、実装の内容に置き換える |
+| `npm run article:check` | 記事と実装の一致、出典の有無を検証する。不一致があれば非ゼロ終了 |
+
+サンプルコードのテストは、`nix develop .#<言語>` の環境で `apps/<言語>` に移動して実行します（F# の環境名は `dotnet`）。
+
+| 言語 | コマンド |
+| :--- | :--- |
+| Java・Kotlin | `./gradlew test` |
+| Scala | `sbt testFull` |
+| Haskell | `cabal update && cabal test` |
+| Clojure | `clojure -M:test` |
+| F# | `dotnet test --project tests` |
+| Rust | `cargo test` |
+
 ## 補足
 
 - プロジェクトの追加は `apply-docs-structure` スキル（add-project）で行い、この一覧と `docs/index.md` を更新します。

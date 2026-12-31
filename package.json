@@ -13,6 +13,8 @@
     "vault:decrypt": "gulp vault:decrypt",
     "vault:view": "gulp vault:view",
     "vault:rekey": "gulp vault:rekey",
+    "article:sync": "gulp article:sync",
+    "article:check": "node --test ops/scripts/article.test.js && gulp article:check",
     "okf:check": "gulp okf:check",
     "okf:viz": "gulp okf:viz",
     "claude:yolo": "claude --enable-auto-mode",

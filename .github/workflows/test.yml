@@ -1,0 +1,75 @@
+name: Test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  article:
+    name: 記事とコードの照合
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run article:check
+      - run: npm run okf:check
+
+  changes:
+    name: 変更のあった言語を調べる
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.detect.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: detect
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          all='[
+            {"app": "java", "shell": "java", "command": "./gradlew test"},
+            {"app": "kotlin", "shell": "kotlin", "command": "./gradlew test"},
+            {"app": "scala", "shell": "scala", "command": "sbt --batch testFull"},
+            {"app": "haskell", "shell": "haskell", "command": "cabal update && cabal test --test-show-details=direct"},
+            {"app": "clojure", "shell": "clojure", "command": "clojure -M:test"},
+            {"app": "fsharp", "shell": "dotnet", "command": "dotnet test --project tests"},
+            {"app": "rust", "shell": "rust", "command": "cargo fmt --check && cargo clippy --all-targets && cargo test"}
+          ]'
+          # 比較元がない（手動実行など）か、環境の定義が変わったときは全言語を対象にする
+          if [ -z "$BASE" ] || ! files=$(git diff --name-only "$BASE...HEAD" 2>/dev/null) \
+            || grep -qE '^(flake\.|ops/nix/|\.github/workflows/test\.yml)' <<< "$files"; then
+            apps=$(jq -c . <<< "$all")
+          else
+            apps=$(jq -c --arg files "$files" \
+              'map(select(.app as $app | $files | split("\n") | any(startswith("apps/\($app)/"))))' <<< "$all")
+          fi
+          echo "apps=$apps" | tee -a "$GITHUB_OUTPUT"
+
+  test:
+    name: ${{ matrix.app }}
+    needs: changes
+    if: needs.changes.outputs.apps != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.changes.outputs.apps) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: テスト
+        working-directory: apps/${{ matrix.app }}
+        run: nix develop "$GITHUB_WORKSPACE#${{ matrix.shell }}" --command bash -c '${{ matrix.command }}'

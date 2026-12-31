@@ -1,0 +1,23 @@
+cabal-version:      3.0
+name:               fp-java
+version:            0.1.0.0
+build-type:         Simple
+
+common shared
+    default-language: GHC2021
+    ghc-options:      -Wall -Werror
+    build-depends:    base
+
+library
+    import:           shared
+    hs-source-dirs:   src
+    exposed-modules:  Ch01.Books
+
+test-suite spec
+    import:             shared
+    type:               exitcode-stdio-1.0
+    hs-source-dirs:     test
+    main-is:            Spec.hs
+    other-modules:      Ch01.BooksSpec
+    build-depends:      fp-java, hspec ^>=2.11
+    build-tool-depends: hspec-discover:hspec-discover ^>=2.11

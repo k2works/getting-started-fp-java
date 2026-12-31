@@ -16,6 +16,10 @@ packages.mkShell {
   # ホスト環境から完全に分離する
   pure = true;
   shellHook = ''
+    # 日本語のテスト名やファイル名を扱えるように UTF-8 にする
+    export LANG=C.UTF-8
+    export LC_ALL=C.UTF-8
+
     # Git safe.directory 設定（コンテナ環境対応）
     git config --global --add safe.directory /srv 2>/dev/null || true
     git config --global --add safe.directory "$(pwd)" 2>/dev/null || true

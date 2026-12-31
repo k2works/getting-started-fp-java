@@ -5,12 +5,13 @@ in
 packages.mkShell {
   inherit (baseShell) pure;
   buildInputs = baseShell.buildInputs ++ (with packages; [
-    jdk
+    jdk25
     maven
-    gradle
+    gradle_9
   ]);
   shellHook = ''
     ${baseShell.shellHook}
+    export JAVA_HOME="${packages.jdk25.home}"
     echo "Java development environment activated"
     echo "  - JDK: $(javac -version 2>&1)"
     echo "  - Maven: $(mvn -version | head -n 1)"

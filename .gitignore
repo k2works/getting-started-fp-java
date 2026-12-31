@@ -29,3 +29,13 @@ Thumbs.db
 # Claude Code のローカル設定
 .claude/settings.local.json
 .claude/agent-memory/
+
+# サンプルコードのビルド成果物
+.gradle/
+.kotlin/
+target/
+.bsp/
+dist-newstyle/
+.cpcache/
+bin/
+obj/

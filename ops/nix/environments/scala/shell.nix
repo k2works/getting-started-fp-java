@@ -5,13 +5,15 @@ in
 packages.mkShell {
   inherit (baseShell) pure;
   buildInputs = baseShell.buildInputs ++ (with packages; [
+    jdk25
     scala_3
-    sbt
+    (sbt.override { jre = jdk25; })
     metals
     scala-cli
   ]);
   shellHook = ''
     ${baseShell.shellHook}
+    export JAVA_HOME="${packages.jdk25.home}"
     echo "Scala development environment activated"
     echo "  - Scala: $(scala -version 2>&1 | head -n 1)"
     echo "  - sbt: $(sbt --version | head -n 1)"
