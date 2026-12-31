@@ -1,6 +1,9 @@
 # Docs Update Log
 
 ## 2026-12-31
+* **Update**: 全体レビューとして、連載の全章で用語の表記をそろえ、章どうしの参照を確認し、[第 6 章](/article/fp-java/ch06.md) と [第 10 章](/article/fp-java/ch10.md) の文言を修正（claude-code/claude-opus-5-6）
+* **Update**: [Java による関数型プログラミング 執筆計画](/article/fp-java/writing-plan.md) に、Bolt 5 の完了と Bolt 6 の状況、1 章の規模の見直しを反映（claude-code/claude-opus-5-6）
+* **Creation**: [第 12 章 関数型プログラミングのイディオム](/article/fp-java/ch12.md)、[第 13 章 すべてをまとめて](/article/fp-java/ch13.md)、[付録](/article/fp-java/appendix.md)、[総合比較](/article/fp-java/comparison.md) を作成（claude-code/claude-opus-5-6）
 * **Update**: [Java による関数型プログラミング 執筆計画](/article/fp-java/writing-plan.md) に、Bolt 4 の完了と Bolt 5 の状況を反映（claude-code/claude-opus-5-6）
 * **Creation**: [第 10 章 エラー処理](/article/fp-java/ch10.md)、[第 11 章 関数型スタイルへのリファクタリング](/article/fp-java/ch11.md) を作成（claude-code/claude-opus-5-6）
 * **Update**: [Java による関数型プログラミング 執筆計画](/article/fp-java/writing-plan.md) に、Bolt 3 の完了と Bolt 4 の状況、第 9 章の題材の変更を反映（claude-code/claude-opus-5-6）
