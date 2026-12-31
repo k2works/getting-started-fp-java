@@ -12,6 +12,7 @@ library
     import:           shared
     hs-source-dirs:   src
     exposed-modules:  Ch01.Books
+                      Ch02.Catalog
 
 test-suite spec
     import:             shared
@@ -19,5 +20,6 @@ test-suite spec
     hs-source-dirs:     test
     main-is:            Spec.hs
     other-modules:      Ch01.BooksSpec
+                        Ch02.CatalogSpec
     build-depends:      fp-java, hspec ^>=2.11
     build-tool-depends: hspec-discover:hspec-discover ^>=2.11

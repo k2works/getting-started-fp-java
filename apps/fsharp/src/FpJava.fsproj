@@ -7,6 +7,7 @@
 
   <ItemGroup>
     <Compile Include="Ch01/Books.fs" />
+    <Compile Include="Ch02/Catalog.fs" />
   </ItemGroup>
 
 </Project>
