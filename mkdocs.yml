@@ -92,6 +92,8 @@ nav:
           - 第 2 章 コレクションを使う: article/fp-java/ch02.md
           - 第 3 章 文字列、コンパレーター、フィルター: article/fp-java/ch03.md
           - 第 4 章 データの変換: article/fp-java/ch04.md
+          - 第 5 章 ラムダ式を使った設計: article/fp-java/ch05.md
+          - 第 6 章 リソースを扱う: article/fp-java/ch06.md
           - 執筆計画: article/fp-java/writing-plan.md
   - リファレンス:
       - 概要: reference/index.md
