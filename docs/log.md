@@ -1,6 +1,8 @@
 # Docs Update Log
 
 ## 2026-12-31
+* **Update**: [Java による関数型プログラミング 執筆計画](/article/fp-java/writing-plan.md) に、Bolt 2 の完了と Bolt 3 の状況を反映（claude-code/claude-opus-5-6）
+* **Creation**: [第 5 章 ラムダ式を使った設計](/article/fp-java/ch05.md)、[第 6 章 リソースを扱う](/article/fp-java/ch06.md) を作成（claude-code/claude-opus-5-6）
 * **Update**: [Java による関数型プログラミング 執筆計画](/article/fp-java/writing-plan.md) に、Bolt 1 の完了と Bolt 2 の状況を反映（claude-code/claude-opus-5-6）
 * **Creation**: [第 2 章 コレクションを使う](/article/fp-java/ch02.md)、[第 3 章 文字列、コンパレーター、フィルター](/article/fp-java/ch03.md)、[第 4 章 データの変換](/article/fp-java/ch04.md) を作成（claude-code/claude-opus-5-6）
 * **Update**: [Java による関数型プログラミング 執筆計画](/article/fp-java/writing-plan.md) に、全体の承認と Bolt 1 の状況を反映（claude-code/claude-opus-5-6）
