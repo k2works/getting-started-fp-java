@@ -1,5 +1,8 @@
 # Docs Update Log
 
+## 2026-12-31
+* **Creation**: [Java による関数型プログラミング 執筆計画](/article/fp-java/writing-plan.md) を作成（claude-code/claude-opus-5-6）
+
 ## 2026-12-27
 * **Creation**: [形式手法導入ガイド](/reference/形式手法導入ガイド.md) を作成（claude-code/claude-sonnet-5-5）
 * **Update**: 形式手法導入ガイドの追加に合わせて、[リファレンス索引](/reference/index.md) と MkDocs のナビゲーションに登録し、[ドキュメント索引](/index.md) のリファレンス件数を 54 件に更新（claude-code/claude-sonnet-5-5）

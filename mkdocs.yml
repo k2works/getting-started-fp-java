@@ -85,6 +85,8 @@ nav:
       - 概要: journal/index.md
   - 記事:
       - 概要: article/index.md
+      - Java による関数型プログラミング:
+          - 執筆計画: article/fp-java/writing-plan.md
   - リファレンス:
       - 概要: reference/index.md
       - よいソフトウェアとは: reference/よいソフトウェアとは.md
