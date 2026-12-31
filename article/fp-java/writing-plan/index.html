@@ -13,7 +13,7 @@
       
       
       
-        <link rel="prev" href="../ch06/">
+        <link rel="prev" href="../ch09/">
       
       
         <link rel="next" href="../../../reference/">
@@ -1541,6 +1541,111 @@
     
   
     第 6 章 リソースを扱う
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章 遅延させる
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章 再帰処理の最適化
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章 ラムダ式で関数合成
   
 
     
@@ -5195,11 +5300,11 @@ docs/article/fp-java/
 </tr>
 <tr>
 <td style="text-align: left;">題材</td>
-<td style="text-align: left;">複数の店の在庫照会から、予算内で最も高い本を選ぶ。照会の遅延は関数の注入で再現する</td>
+<td style="text-align: left;">複数の店に照会し、送料込みで最も安く買える店を選ぶ。照会の遅延は関数の注入で再現する</td>
 </tr>
 <tr>
 <td style="text-align: left;">比較の焦点</td>
-<td style="text-align: left;"><code>parallelStream</code> と <code>async</code>・<code>awaitAll</code>（Kotlin のコルーチン）・<code>Future</code>・<code>mapConcurrently</code>・<code>pmap</code>・<code>Array.Parallel</code>・<code>par_iter</code>（Rust の <code>rayon</code>）。並列化しても結果が変わらない条件（結合律と純粋性）</td>
+<td style="text-align: left;"><code>parallelStream</code>・<code>Gatherers.mapConcurrent</code> と、<code>async</code>・<code>awaitAll</code>（Kotlin のコルーチン）・<code>Future</code>・<code>mapConcurrently</code>・<code>future</code>（Clojure）・<code>Async.Parallel</code>・<code>thread::scope</code>（Rust）。並列化しても結果が変わらない条件（結合律と純粋性）</td>
 </tr>
 <tr>
 <td style="text-align: left;">参照コード</td>
@@ -5398,13 +5503,13 @@ N.1〜 Java で書く        節ごとに「失敗するテスト → 最小の�
 <td style="text-align: left;">3</td>
 <td style="text-align: left;">第 5〜6 章（設計とリソース）</td>
 <td style="text-align: left;">章の完了条件</td>
-<td style="text-align: left;">確認待ち</td>
+<td style="text-align: left;">完了（2026-12-31）</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
 <td style="text-align: left;">第 7〜9 章（遅延・再帰・合成）</td>
 <td style="text-align: left;">章の完了条件。並列のテストが安定して通る</td>
-<td style="text-align: left;">未着手</td>
+<td style="text-align: left;">確認待ち</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
