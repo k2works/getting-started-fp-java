@@ -17,6 +17,8 @@
     <Compile Include="Ch09/Shopping.fs" />
     <Compile Include="Ch10/Lookup.fs" />
     <Compile Include="Ch11/Refactoring.fs" />
+    <Compile Include="Ch12/Idioms.fs" />
+    <Compile Include="Ch13/Report.fs" />
   </ItemGroup>
 
 </Project>

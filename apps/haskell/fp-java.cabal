@@ -22,6 +22,8 @@ library
                       Ch09.Shopping
                       Ch10.Lookup
                       Ch11.Refactoring
+                      Ch12.Idioms
+                      Ch13.Report
 
 test-suite spec
     import:             shared
@@ -39,5 +41,7 @@ test-suite spec
                         Ch09.ShoppingSpec
                         Ch10.LookupSpec
                         Ch11.RefactoringSpec
+                        Ch12.IdiomsSpec
+                        Ch13.ReportSpec
     build-depends:      fp-java, directory, hspec ^>=2.11
     build-tool-depends: hspec-discover:hspec-discover ^>=2.11
