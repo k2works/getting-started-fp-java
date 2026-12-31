@@ -8,6 +8,8 @@
   <ItemGroup>
     <Compile Include="Ch01/Books.fs" />
     <Compile Include="Ch02/Catalog.fs" />
+    <Compile Include="Ch03/Bookshelf.fs" />
+    <Compile Include="Ch04/Inventory.fs" />
   </ItemGroup>
 
 </Project>
