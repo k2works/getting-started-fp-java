@@ -44,6 +44,7 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
   - attr_list
+  - md_in_html
 
 extra_javascript:
   - https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js
@@ -86,6 +87,8 @@ nav:
   - 記事:
       - 概要: article/index.md
       - Java による関数型プログラミング:
+          - 目次: article/fp-java/index.md
+          - 第 1 章 Hello、ラムダ式！: article/fp-java/ch01.md
           - 執筆計画: article/fp-java/writing-plan.md
   - リファレンス:
       - 概要: reference/index.md

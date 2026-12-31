@@ -1,6 +1,8 @@
 # Docs Update Log
 
 ## 2026-12-31
+* **Update**: [Java による関数型プログラミング 執筆計画](/article/fp-java/writing-plan.md) に、全体の承認と Bolt 1 の状況を反映（claude-code/claude-opus-5-6）
+* **Creation**: [第 1 章 Hello、ラムダ式！](/article/fp-java/ch01.md) と [連載の目次](/article/fp-java/index.md) を作成（claude-code/claude-opus-5-6）
 * **Update**: [Java による関数型プログラミング 執筆計画](/article/fp-java/writing-plan.md) に、サンプルコードを自作の題材で書く決定を記録（claude-code/claude-opus-5-6）
 * **Update**: [Java による関数型プログラミング 執筆計画](/article/fp-java/writing-plan.md) の比較対象に Rust を追加（claude-code/claude-opus-5-6）
 * **Update**: [Java による関数型プログラミング 執筆計画](/article/fp-java/writing-plan.md) の比較対象に Kotlin を加え、JDK を 25 に変更（claude-code/claude-opus-5-6）
