@@ -1003,13 +1003,24 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        記事とサンプルコード
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         補足
@@ -1363,6 +1374,162 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_2" id="__nav_10_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java による関数型プログラミング
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Java による関数型プログラミング
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../article/fp-java/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    目次
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../article/fp-java/ch01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 Hello、ラムダ式！
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../article/fp-java/writing-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    執筆計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -4140,7 +4307,62 @@
 </tbody>
 </table>
 <p>環境変数は <code>.env.example</code> の OKF セクションを参照してください。プロジェクト固有の運用コマンドは各プロジェクトの <code>index.md</code> に記載します。</p>
-<h2 id="_4">補足<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="_4">記事とサンプルコード<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>記事のコードは、直前の <code>&lt;!-- source: パス#範囲 --&gt;</code> が指す実装から取り込みます。実装側は <code>#region 範囲</code> と <code>#endregion</code> で囲みます。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">コマンド</th>
+<th style="text-align: left;">概要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>npm run article:sync</code></td>
+<td style="text-align: left;">記事のコードブロックを、実装の内容に置き換える</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>npm run article:check</code></td>
+<td style="text-align: left;">記事と実装の一致、出典の有無を検証する。不一致があれば非ゼロ終了</td>
+</tr>
+</tbody>
+</table>
+<p>サンプルコードのテストは、<code>nix develop .#&lt;言語&gt;</code> の環境で <code>apps/&lt;言語&gt;</code> に移動して実行します（F# の環境名は <code>dotnet</code>）。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">言語</th>
+<th style="text-align: left;">コマンド</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Java・Kotlin</td>
+<td style="text-align: left;"><code>./gradlew test</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Scala</td>
+<td style="text-align: left;"><code>sbt testFull</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Haskell</td>
+<td style="text-align: left;"><code>cabal update &amp;&amp; cabal test</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Clojure</td>
+<td style="text-align: left;"><code>clojure -M:test</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">F#</td>
+<td style="text-align: left;"><code>dotnet test --project tests</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Rust</td>
+<td style="text-align: left;"><code>cargo test</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">補足<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <ul>
 <li>プロジェクトの追加は <code>apply-docs-structure</code> スキル（add-project）で行い、この一覧と <code>docs/index.md</code> を更新します。</li>
 <li>実ドキュメントは <code>operation/&lt;project&gt;/</code> に置き、プロジェクトの <code>index.md</code> で一覧を管理します。</li>
