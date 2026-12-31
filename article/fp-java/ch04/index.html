@@ -1,0 +1,5369 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="本とタグ、出版社の関係を groupingBy と下流のコレクター、teeing で集計し、6 言語と比較する">
+      
+      
+        <meta name="author" content="Project Team">
+      
+      
+      
+        <link rel="prev" href="../ch03/">
+      
+      
+        <link rel="next" href="../writing-plan/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>第 4 章 データの変換 - Java による関数型プログラミング</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/css/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#4" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Java による関数型プログラミング" class="md-header__button md-logo" aria-label="Java による関数型プログラミング" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Java による関数型プログラミング
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 4 章 データの変換
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/k2works/getting-started-fp-java" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    getting-started-fp-java
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../strategy/" class="md-tabs__link">
+          
+  
+  
+  戦略
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../requirements/" class="md-tabs__link">
+          
+  
+  
+  要件
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../design/" class="md-tabs__link">
+          
+  
+  
+  設計
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../development/" class="md-tabs__link">
+          
+  
+  
+  開発
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../operation/" class="md-tabs__link">
+          
+  
+  
+  運用
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../review/" class="md-tabs__link">
+          
+  
+  
+  レビュー
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../adr/" class="md-tabs__link">
+          
+  
+  
+  ADR
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../journal/" class="md-tabs__link">
+          
+  
+  
+  ジャーナル
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  記事
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../reference/" class="md-tabs__link">
+          
+  
+  
+  リファレンス
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../template/" class="md-tabs__link">
+          
+  
+  
+  テンプレート
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Java による関数型プログラミング" class="md-nav__button md-logo" aria-label="Java による関数型プログラミング" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Java による関数型プログラミング
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/k2works/getting-started-fp-java" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    getting-started-fp-java
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    戦略
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    戦略
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    要件
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設計
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    設計
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    開発
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    運用
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../operation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    レビュー
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    レビュー
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADR
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ジャーナル
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ジャーナル
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../journal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    記事
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    記事
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10_2" id="__nav_10_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java による関数型プログラミング
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Java による関数型プログラミング
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    目次
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 Hello、ラムダ式！
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 コレクションを使う
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 文字列、コンパレーター、フィルター
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 データの変換
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 データの変換
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#40" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.0 この章の地図
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 価格の統計を求める
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-map-flatmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 map と flatMap を使い分ける
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 条件に合うかを調べる
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 在庫の有無で 2 つに分ける
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 タグごとに数える
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#46" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 出版社ごとに合計する
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#47" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 分けた後で、広げる、絞り込む
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.7 分けた後で、広げる、絞り込む">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#flatmapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        広げる: flatMapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        絞り込む: filtering
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#48-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8 2 つの集計を同時に行う
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#49-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.9 比較: 6 言語ではこう書く
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.9 比較: 6 言語ではこう書く">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        共通の本質
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kotlin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kotlin: マップを作ってから変える
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#haskell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Haskell: 合わせ方を持つ型を選ぶ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        そのほかの 4 言語
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#410" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.10 比較から見えること
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.10 比較から見えること">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        部品の対応
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        組み立ててから流すか、流してから変えるか
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#java" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Java での指針
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#411" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.11 まとめ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#412" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.12 演習問題
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.12 演習問題">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        問題 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        問題 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#413" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.13 実行方法
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../writing-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    執筆計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リファレンス
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    リファレンス
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%88%E3%81%84%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E3%81%A8%E3%81%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    よいソフトウェアとは
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AD%E3%82%B8%E3%82%AB%E3%83%AB%E3%82%B7%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ロジカルシンキング
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%A2%E3%83%87%E3%83%AB%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89_%E6%B1%8E%E7%94%A8%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    メンタルモデル構築ガイド（汎用版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/AI-DLC%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-DLC 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/AI-DLC%E7%94%A8%E8%AA%9E%E9%9B%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-DLC 用語集
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E6%A7%8B%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ドキュメント構成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/LivingDocumentation%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Living Documentation 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A2%E3%83%8E%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アノテーション導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%80%E3%82%A4%E3%83%8A%E3%83%9F%E3%83%83%E3%82%AF%E3%82%AD%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ダイナミックキュレーション導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%AC%E3%82%A4%E3%83%89%E3%83%84%E3%82%A2%E3%83%BC%E3%83%BB%E3%82%B5%E3%82%A4%E3%83%88%E3%82%B7%E3%83%BC%E3%82%A4%E3%83%B3%E3%82%B0%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ガイドツアー・サイトシーイング導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/JIG%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JIG 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/SchemaSpy%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SchemaSpy 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/OKF%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89_V0.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OKF 導入ガイド（Open Knowledge Format v0.2）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E7%B5%8C%E5%96%B6%E6%88%A6%E7%95%A5%E5%88%86%E6%9E%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    経営戦略分析ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E5%88%86%E6%9E%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ビジネスアーキテクチャ分析ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ユースケース作成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ユースケース作成ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アーキテクチャ設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%A2%E3%83%87%E3%83%AB%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    データモデル設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%83%A2%E3%83%87%E3%83%AB%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ドメインモデル設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E6%8C%87%E5%90%91%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    オブジェクト指向開発ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/UI%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UI 設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%86%E3%82%B9%E3%83%88%E6%88%A6%E7%95%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    テスト戦略ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%9D%9E%E6%A9%9F%E8%83%BD%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    非機能要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E7%94%A8%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インフラ設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E3%83%86%E3%82%B9%E3%83%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コーディングとテストガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E3%83%86%E3%82%B9%E3%83%88%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コーディングとテストガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/BDD%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BDD 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E5%BD%A2%E5%BC%8F%E6%89%8B%E6%B3%95%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    形式手法導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%A0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    エクストリームプログラミング
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリースガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%BB%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース・イテレーション計画ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%BB%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース・イテレーション計画ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E7%92%B0%E5%A2%83%E5%A4%89%E6%95%B0%E7%AE%A1%E7%90%86%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    環境変数管理ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E8%A8%80%E8%AA%9E%E5%88%A5%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    言語別開発ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E4%B8%A6%E8%A1%8C%E5%87%A6%E7%90%86%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    並行処理アプリケーションガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Kotlin%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Kotlin 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Rust%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Rust 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Scala%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Scala 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_TypeScript%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（TypeScript 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Java%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java アプリケーション環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Java%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%A2%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java アプリケーションデモ環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/TypeScript%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TypeScript アプリケーション環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E7%94%A8%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用スクリプト作成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/CodexCLIMCP%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E9%96%8B%E7%99%BA%E3%83%95%E3%83%AD%E3%83%BC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex CLI MCP アプリケーション開発フロー
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/CodexCLIMCP%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E8%A8%AD%E5%AE%9A%E6%89%8B%E9%A0%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex CLI MCP サーバー設定手順
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/SonarQube%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SonarQube ローカル環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Vim%E6%93%8D%E4%BD%9C%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim 操作マニュアル
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E4%BC%81%E6%A5%AD%E7%B5%8C%E5%96%B6%E8%AB%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    企業経営論
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E5%96%B6%E7%AE%A1%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運営管理
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    テンプレート
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    テンプレート
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%81%BE%E3%81%9A%E3%81%93%E3%82%8C%E3%82%92%E8%AA%AD%E3%82%82%E3%81%86%E3%83%AA%E3%82%B9%E3%83%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    まずこれを読もうリスト
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ビジネスアーキテクチャ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件定義
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E5%AE%8C%E5%85%A8%E5%BD%A2%E5%BC%8F%E3%81%AE%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    完全形式のユースケース
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E8%A8%AD%E8%A8%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設計
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/ADR/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%B3%E3%82%BB%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%83%E3%82%AD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インセプションデッキ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    イテレーション計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%AE%8C%E4%BA%86%E5%A0%B1%E5%91%8A%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    イテレーション完了報告書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E8%A8%88%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E5%AE%8C%E4%BA%86%E5%A0%B1%E5%91%8A%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース完了報告書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アプリケーション開発環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/AWS%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E3%83%B3%E3%82%B0%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS ステージング環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/AWS%E3%83%97%E3%83%AD%E3%83%80%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS プロダクション環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E4%BC%81%E6%A5%AD%E5%88%86%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    企業分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E4%BA%8B%E4%BE%8B%E5%88%86%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    事例分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/README.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    README
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="4">第 4 章 データの変換<a class="headerlink" href="#4" title="Permanent link">&para;</a></h1>
+<p>この章では、本とタグ、本と出版社のように関係のあるデータを集計します。第 3 章で使った <code>groupingBy</code> に、数える、合計する、絞り込む、といった部品を組み合わせていきます。</p>
+<h2 id="40">4.0 この章の地図<a class="headerlink" href="#40" title="Permanent link">&para;</a></h2>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJERVNDUklQVElPTiIgc3R5bGU9IndpZHRoOjU3MXB4O2hlaWdodDo0MjVweDtiYWNrZ3JvdW5kOiNGRkZGRkY7IiB3aWR0aD0iNTcxcHgiIGhlaWdodD0iNDI1cHgiIHZpZXdCb3g9IjAgMCA1NzEgNDI1IiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48IS0tZW50aXR5IGJvb2tzLS0+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iYm9va3MiIGlkPSJlbnQwMDAxIiBkYXRhLXNvdXJjZS1saW5lPSIyIj48cmVjdCB4PSI3IiB5PSIxOTEuMTQiIHdpZHRoPSI5MCIgaGVpZ2h0PSIzNi4yOTciIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjIuNSIgcnk9IjIuNSIvPjx0ZXh0IHg9IjE3IiB5PSIyMTQuMTM1IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI3MCI+5pys44Gu44Oq44K544OIPC90ZXh0PjwvZz48IS0tZW50aXR5IHN0YXQtLT48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJzdGF0IiBpZD0iZW50MDAwMiIgZGF0YS1zb3VyY2UtbGluZT0iMyI+PHJlY3QgeD0iMTYyLjc0IiB5PSI3IiB3aWR0aD0iMTUwLjA2MSIgaGVpZ2h0PSI1Mi41OTQiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjIuNSIgcnk9IjIuNSIvPjx0ZXh0IHg9IjE3Mi43NCIgeT0iMjkuOTk1IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI0MiI+57Wx6KiI5YCkPC90ZXh0Pjx0ZXh0IHg9IjE3Mi43NCIgeT0iNDYuMjkyIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMzAuMDYxIj5zdW1tYXJ5U3RhdGlzdGljczwvdGV4dD48L2c+PCEtLWVudGl0eSBtYXRjaC0tPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9Im1hdGNoIiBpZD0iZW50MDAwMyIgZGF0YS1zb3VyY2UtbGluZT0iNCI+PHJlY3QgeD0iMTU3IiB5PSI5NSIgd2lkdGg9IjE2MS41MzEiIGhlaWdodD0iNTIuNTk0IiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIyLjUiIHJ5PSIyLjUiLz48dGV4dCB4PSIxNjciIHk9IjExNy45OTUiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjI4Ij7nnJ/lgb08L3RleHQ+PHRleHQgeD0iMTY3IiB5PSIxMzQuMjkyIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxNDEuNTMxIj5hbnlNYXRjaOODu2FsbE1hdGNoPC90ZXh0PjwvZz48IS0tZW50aXR5IHBhcnQtLT48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJwYXJ0IiBpZD0iZW50MDAwNCIgZGF0YS1zb3VyY2UtbGluZT0iNSI+PHJlY3QgeD0iMTc4LjI5IiB5PSIxODMiIHdpZHRoPSIxMTguOTU3IiBoZWlnaHQ9IjUyLjU5NCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PHRleHQgeD0iMTg4LjI5IiB5PSIyMDUuOTk1IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI4My4zNTciPjIg44Gk44Gr5YiG44GR44KLPC90ZXh0Pjx0ZXh0IHg9IjE4OC4yOSIgeT0iMjIyLjI5MiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iOTguOTU3Ij5wYXJ0aXRpb25pbmdCeTwvdGV4dD48L2c+PCEtLWVudGl0eSBncm91cC0tPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9Imdyb3VwIiBpZD0iZW50MDAwNSIgZGF0YS1zb3VyY2UtbGluZT0iNiI+PHJlY3QgeD0iMTcxLjc3IiB5PSIyNzEiIHdpZHRoPSIxMzIiIGhlaWdodD0iNTIuNTk0IiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIyLjUiIHJ5PSIyLjUiLz48dGV4dCB4PSIxODEuNzciIHk9IjI5My45OTUiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjExMiI+5YiG6aGe44GU44Go44Gr5YiG44GR44KLPC90ZXh0Pjx0ZXh0IHg9IjE4MS43NyIgeT0iMzEwLjI5MiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iODAuNTA3Ij5ncm91cGluZ0J5PC90ZXh0PjwvZz48IS0tZW50aXR5IGRvd24tLT48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJkb3duIiBpZD0iZW50MDAwNiIgZGF0YS1zb3VyY2UtbGluZT0iNyI+PHJlY3QgeD0iMzc4LjUzIiB5PSIyMTguODUiIHdpZHRoPSIxNzguNzMiIGhlaWdodD0iNjguODkxIiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIyLjUiIHJ5PSIyLjUiLz48dGV4dCB4PSIzODguNTMiIHk9IjI0MS44NDUiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjExMiI+5LiL5rWB44Gu44Kz44Os44Kv44K/44O8PC90ZXh0Pjx0ZXh0IHg9IjM4OC41MyIgeT0iMjU4LjE0MiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTU4LjczIj5jb3VudGluZ+ODu3N1bW1pbmdJbnQ8L3RleHQ+PHRleHQgeD0iMzg4LjUzIiB5PSIyNzQuNDM5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxNTEuMTg0Ij5mbGF0TWFwcGluZ+ODu2ZpbHRlcmluZzwvdGV4dD48L2c+PCEtLWVudGl0eSB0ZWUtLT48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJ0ZWUiIGlkPSJlbnQwMDA3IiBkYXRhLXNvdXJjZS1saW5lPSI4Ij48cmVjdCB4PSIxODYuMDkiIHk9IjM1OSIgd2lkdGg9IjEwMy4zNTciIGhlaWdodD0iNTIuNTk0IiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIyLjUiIHJ5PSIyLjUiLz48dGV4dCB4PSIxOTYuMDkiIHk9IjM4MS45OTUiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjgzLjM1NyI+MiDpgJrjgorjgavpm4boqIg8L3RleHQ+PHRleHQgeD0iMTk2LjA5IiB5PSIzOTguMjkyIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI0NC4zNjUiPnRlZWluZzwvdGV4dD48L2c+PCEtLWxpbmsgYm9va3MgdG8gc3RhdC0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDAxIiBkYXRhLWVudGl0eS0yPSJlbnQwMDAyIiBpZD0ibG5rOCIgZGF0YS1zb3VyY2UtbGluZT0iOSIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik02NC4xOCwxOTAuNzQgQzgxLjQyLDE2My4zIDExNi43NCwxMTEuNDYgMTU3LDc3LjI5IEMxNjQuNDgsNzAuOTUgMTY4LjczMyw2Ny42ODkgMTc3LjM3Myw2Mi40NTkiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJib29rcy10by1zdGF0Ii8+PHBvbHlnb24gcG9pbnRzPSIxODEuNjUsNTkuODcsMTcxLjg3OSw2MS4xMDksMTc3LjM3Myw2Mi40NTksMTc2LjAyMiw2Ny45NTIsMTgxLjY1LDU5Ljg3IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjwvZz48IS0tbGluayBib29rcyB0byBtYXRjaC0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDAxIiBkYXRhLWVudGl0eS0yPSJlbnQwMDAzIiBpZD0ibG5rOSIgZGF0YS1zb3VyY2UtbGluZT0iMTAiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNOTEuNTIsMTkwLjg1IEMxMTcuNDEsMTc4LjQ1IDE0Ny40NCwxNjQuMDY5IDE3Ni4zNSwxNTAuMjI5IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0iYm9va3MtdG8tbWF0Y2giLz48cG9seWdvbiBwb2ludHM9IjE4MC44NiwxNDguMDcsMTcxLjAxNSwxNDguMzQ4LDE3Ni4zNSwxNTAuMjI5LDE3NC40NjksMTU1LjU2NCwxODAuODYsMTQ4LjA3IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjwvZz48IS0tbGluayBib29rcyB0byBwYXJ0LS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDEiIGRhdGEtZW50aXR5LTI9ImVudDAwMDQiIGlkPSJsbmsxMCIgZGF0YS1zb3VyY2UtbGluZT0iMTEiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNOTcuNDgsMjA5LjI5IEMxMjEuNywyMDkuMjkgMTQ2Ljk3LDIwOS4yOSAxNzMuMSwyMDkuMjkiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJib29rcy10by1wYXJ0Ii8+PHBvbHlnb24gcG9pbnRzPSIxNzguMSwyMDkuMjksMTY5LjEsMjA1LjI5LDE3My4xLDIwOS4yOSwxNjkuMSwyMTMuMjksMTc4LjEsMjA5LjI5IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjwvZz48IS0tbGluayBib29rcyB0byBncm91cC0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDAxIiBkYXRhLWVudGl0eS0yPSJlbnQwMDA1IiBpZD0ibG5rMTEiIGRhdGEtc291cmNlLWxpbmU9IjEyIiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTkxLjUyLDIyNy43NCBDMTE3LjQxLDI0MC4xNCAxNDcuNDQsMjU0LjUyMSAxNzYuMzUsMjY4LjM2MSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9ImJvb2tzLXRvLWdyb3VwIi8+PHBvbHlnb24gcG9pbnRzPSIxODAuODYsMjcwLjUyLDE3NC40NjksMjYzLjAyNiwxNzYuMzUsMjY4LjM2MSwxNzEuMDE1LDI3MC4yNDIsMTgwLjg2LDI3MC41MiIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48L2c+PCEtLWxpbmsgYm9va3MgdG8gdGVlLS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDEiIGRhdGEtZW50aXR5LTI9ImVudDAwMDciIGlkPSJsbmsxMiIgZGF0YS1zb3VyY2UtbGluZT0iMTMiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNNjQuMTgsMjI3Ljg0IEM4MS40MiwyNTUuMjggMTE2Ljc0LDMwNy4xMiAxNTcsMzQxLjI5IEMxNjUuNjgsMzQ4LjY2IDE3MS40NjYsMzUyLjg1OSAxODEuNTA2LDM1OC42ODkiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJib29rcy10by10ZWUiLz48cG9seWdvbiBwb2ludHM9IjE4NS44MywzNjEuMiwxODAuMDU2LDM1My4yMjEsMTgxLjUwNiwzNTguNjg5LDE3Ni4wMzgsMzYwLjE0LDE4NS44MywzNjEuMiIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48L2c+PCEtLWxpbmsgcGFydCB0byBkb3duLS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDQiIGRhdGEtZW50aXR5LTI9ImVudDAwMDYiIGlkPSJsbmsxMyIgZGF0YS1zb3VyY2UtbGluZT0iMTQiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNMjk3LjUxLDIyMC42MiBDMzIyLjA3LDIyNS4zNiAzNDYuMjMxLDIzMC4wMjMgMzczLjI5MSwyMzUuMjQzIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0icGFydC10by1kb3duIi8+PHBvbHlnb24gcG9pbnRzPSIzNzguMiwyMzYuMTksMzcwLjEyMSwyMzAuNTU4LDM3My4yOTEsMjM1LjI0MywzNjguNjA1LDIzOC40MTMsMzc4LjIsMjM2LjE5IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjwvZz48IS0tbGluayBncm91cCB0byBkb3duLS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDUiIGRhdGEtZW50aXR5LTI9ImVudDAwMDYiIGlkPSJsbmsxNCIgZGF0YS1zb3VyY2UtbGluZT0iMTUiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNMzA0LjE0LDI4NC42OCBDMzI3LjE4LDI4MC4yNCAzNDguNTcxLDI3Ni4xMTggMzczLjIyMSwyNzEuMzU4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0iZ3JvdXAtdG8tZG93biIvPjxwb2x5Z29uIHBvaW50cz0iMzc4LjEzLDI3MC40MSwzNjguNTM1LDI2OC4xODksMzczLjIyMSwyNzEuMzU4LDM3MC4wNTIsMjc2LjA0NCwzNzguMTMsMjcwLjQxIiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjwvZz48P3BsYW50dW1sLXNyYyBMUDJuSmlDbTU0TnRWZU5MbEdpVm1DMzZxOGFyWXFkSnIyOXZaZjhOZU1ucjhiS0hkUDJPZTA4WFRRWVcwWTVLMkdJOFp0Y3FhQl8wVFdIOTlqemh0c0V6LW05bFowbWJZdUtfR0pPSWlVVVlhRDBwOW1TX3k1WF9qcllKVWczWVpsOU5BaWUtdW1heGJsOGFRT1UtRHF5X2d0OHhOSmdHZjY3OHUtbThFT2U0WFBqTzhqNnMwb25ramtoMzBHeFBhQUN4ZVVBRDF1NkxEWHlRckdSczZBYWJnVmpqRUlEckpsZFNXT1o3QUNvdTBsbzNwNkJjZ2F0ZlQ3THhKVWcyckFlQi14NUNlbVFxamFyLWxTbnQ2c01Rdnl6S2gyYl9mRm9KWWRTN045YTJRYkFGUkJmZ1RHWmVtM1pXRUVISExCLUNITzFVaEJOelZJSEZlTGtjY2J2SVZnUDdnZ3ZjVWRDRWVFVnpmUk5pc0dzcG1NMl90Ym5ad3lLcXRaUGtSRHNaeVVPbDR4NzZaYzRKX19PTj8+PC9nPjwvc3ZnPg==" class="uml" alt="uml diagram" title="" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">本記事の節</th>
+<th style="text-align: left;">書籍の節</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">4.1</td>
+<td style="text-align: left;">4.1</td>
+<td style="text-align: left;">価格の統計をまとめて求める</td>
+</tr>
+<tr>
+<td style="text-align: left;">4.2</td>
+<td style="text-align: left;">4.2</td>
+<td style="text-align: left;"><code>map</code> と <code>flatMap</code> を使い分ける</td>
+</tr>
+<tr>
+<td style="text-align: left;">4.3</td>
+<td style="text-align: left;">4.3</td>
+<td style="text-align: left;">条件に合うかを調べる</td>
+</tr>
+<tr>
+<td style="text-align: left;">4.4</td>
+<td style="text-align: left;">4.4</td>
+<td style="text-align: left;">在庫の有無で 2 つに分ける</td>
+</tr>
+<tr>
+<td style="text-align: left;">4.5</td>
+<td style="text-align: left;">4.5</td>
+<td style="text-align: left;">タグごとに数える</td>
+</tr>
+<tr>
+<td style="text-align: left;">4.6</td>
+<td style="text-align: left;">4.6</td>
+<td style="text-align: left;">出版社ごとに合計する</td>
+</tr>
+<tr>
+<td style="text-align: left;">4.7</td>
+<td style="text-align: left;">4.7</td>
+<td style="text-align: left;">分けた後で、広げる、絞り込む</td>
+</tr>
+<tr>
+<td style="text-align: left;">4.8</td>
+<td style="text-align: left;">4.8</td>
+<td style="text-align: left;">2 つの集計を同時に行う</td>
+</tr>
+</tbody>
+</table>
+<p><strong>前提</strong>: 第 3 章の <code>groupingBy</code>・<code>mapping</code>・<code>flatMap</code> を知っていることです。</p>
+<p>題材の本は、出版社・価格・在庫と、複数のタグを持ちます。</p>
+<!-- source: apps/java/src/main/java/ch04/Book.java#book -->
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">record</span> <span class="nc">Book</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">publisher</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">price</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">stock</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">tags</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+</code></pre></div>
+<!-- source: apps/java/src/test/java/ch04/InventoryTest.java#fixture -->
+<div class="highlight"><pre><span></span><code><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="n">BOOKS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span>
+<span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">Book</span><span class="p">(</span><span class="s">"ラムダの森"</span><span class="p">,</span><span class="w"> </span><span class="s">"青葉書房"</span><span class="p">,</span><span class="w"> </span><span class="mi">2800</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"Java"</span><span class="p">,</span><span class="w"> </span><span class="s">"入門"</span><span class="p">)),</span>
+<span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">Book</span><span class="p">(</span><span class="s">"再帰の庭"</span><span class="p">,</span><span class="w"> </span><span class="s">"山吹社"</span><span class="p">,</span><span class="w"> </span><span class="mi">3600</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"理論"</span><span class="p">,</span><span class="w"> </span><span class="s">"Haskell"</span><span class="p">)),</span>
+<span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">Book</span><span class="p">(</span><span class="s">"関数合成のレシピ"</span><span class="p">,</span><span class="w"> </span><span class="s">"青葉書房"</span><span class="p">,</span><span class="w"> </span><span class="mi">3200</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"Java"</span><span class="p">,</span><span class="w"> </span><span class="s">"設計"</span><span class="p">)),</span>
+<span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">Book</span><span class="p">(</span><span class="s">"はじめてのラムダ式"</span><span class="p">,</span><span class="w"> </span><span class="s">"若草出版"</span><span class="p">,</span><span class="w"> </span><span class="mi">2200</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"Java"</span><span class="p">,</span><span class="w"> </span><span class="s">"入門"</span><span class="p">)),</span>
+<span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">Book</span><span class="p">(</span><span class="s">"型と証明"</span><span class="p">,</span><span class="w"> </span><span class="s">"山吹社"</span><span class="p">,</span><span class="w"> </span><span class="mi">5200</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"理論"</span><span class="p">)));</span>
+</code></pre></div>
+<p>1 冊の本に複数のタグが付き、1 つのタグは複数の本に付きます。この「多対多」の関係が、この章の山場になります。</p>
+<h2 id="41">4.1 価格の統計を求める<a class="headerlink" href="#41" title="Permanent link">&para;</a></h2>
+<p>冊数、合計、平均、最小、最大をまとめて求めます。</p>
+<!-- source: apps/java/src/test/java/ch04/InventoryTest.java#summary-test -->
+<div class="highlight"><pre><span></span><code><span class="nd">@Test</span>
+<span class="nd">@DisplayName</span><span class="p">(</span><span class="s">"価格の統計をまとめて求める"</span><span class="p">)</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">priceSummary</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">summary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Inventory</span><span class="p">.</span><span class="na">priceSummary</span><span class="p">(</span><span class="n">BOOKS</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">summary</span><span class="p">.</span><span class="na">getCount</span><span class="p">()).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">summary</span><span class="p">.</span><span class="na">getSum</span><span class="p">()).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="mi">17_000</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">summary</span><span class="p">.</span><span class="na">getAverage</span><span class="p">()).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="mf">3_400.0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">summary</span><span class="p">.</span><span class="na">getMin</span><span class="p">()).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="mi">2_200</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">summary</span><span class="p">.</span><span class="na">getMax</span><span class="p">()).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="mi">5_200</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<!-- source: apps/java/src/main/java/ch04/Inventory.java#summary -->
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">IntSummaryStatistics</span><span class="w"> </span><span class="nf">priceSummary</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="n">books</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">books</span><span class="p">.</span><span class="na">stream</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">mapToInt</span><span class="p">(</span><span class="n">Book</span><span class="p">::</span><span class="n">price</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">summaryStatistics</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>sum</code>・<code>average</code>・<code>min</code>・<code>max</code> は、それぞれが Stream を閉じます。閉じた Stream は使い回せないので、別々に求めるなら 4 回開き直すことになります。<code>summaryStatistics</code> は、1 回の走査で 5 つの値を求めます。</p>
+<p>本が 1 冊もないとき、平均は 0、最小は <code>Integer.MAX_VALUE</code> になります。画面に出す前に、<code>getCount()</code> で件数を確かめてください。</p>
+<h2 id="42-map-flatmap">4.2 map と flatMap を使い分ける<a class="headerlink" href="#42-map-flatmap" title="Permanent link">&para;</a></h2>
+<p>すべての本のタグを集めます。<code>map</code> と <code>flatMap</code> では、結果の形が違います。</p>
+<!-- source: apps/java/src/test/java/ch04/InventoryTest.java#tags-test -->
+<div class="highlight"><pre><span></span><code><span class="nd">@Test</span>
+<span class="nd">@DisplayName</span><span class="p">(</span><span class="s">"map では、本ごとのタグのリストが並ぶ"</span><span class="p">)</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">tagsPerBook</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">Inventory</span><span class="p">.</span><span class="na">tagsPerBook</span><span class="p">(</span><span class="n">BOOKS</span><span class="p">)).</span><span class="na">containsExactly</span><span class="p">(</span>
+<span class="w">        </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"Java"</span><span class="p">,</span><span class="w"> </span><span class="s">"入門"</span><span class="p">),</span>
+<span class="w">        </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"理論"</span><span class="p">,</span><span class="w"> </span><span class="s">"Haskell"</span><span class="p">),</span>
+<span class="w">        </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"Java"</span><span class="p">,</span><span class="w"> </span><span class="s">"設計"</span><span class="p">),</span>
+<span class="w">        </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"Java"</span><span class="p">,</span><span class="w"> </span><span class="s">"入門"</span><span class="p">),</span>
+<span class="w">        </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"理論"</span><span class="p">));</span>
+<span class="p">}</span>
+
+<span class="nd">@Test</span>
+<span class="nd">@DisplayName</span><span class="p">(</span><span class="s">"flatMap では、すべてのタグが 1 列に並ぶ"</span><span class="p">)</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">allTags</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">Inventory</span><span class="p">.</span><span class="na">allTags</span><span class="p">(</span><span class="n">BOOKS</span><span class="p">)).</span><span class="na">containsExactly</span><span class="p">(</span><span class="s">"Java"</span><span class="p">,</span><span class="w"> </span><span class="s">"入門"</span><span class="p">,</span><span class="w"> </span><span class="s">"理論"</span><span class="p">,</span><span class="w"> </span><span class="s">"Haskell"</span><span class="p">,</span><span class="w"> </span><span class="s">"設計"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>map</code> は、1 冊を 1 つのタグのリストに変えます。本が 5 冊なら、リストも 5 つです。</p>
+<!-- source: apps/java/src/main/java/ch04/Inventory.java#tags-per-book -->
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="nf">tagsPerBook</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="n">books</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">books</span><span class="p">.</span><span class="na">stream</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">map</span><span class="p">(</span><span class="n">Book</span><span class="p">::</span><span class="n">tags</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">toList</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>flatMap</code> は、1 冊をタグの並びに変え、それらを 1 列につなげます。</p>
+<!-- source: apps/java/src/main/java/ch04/Inventory.java#all-tags -->
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">allTags</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="n">books</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">books</span><span class="p">.</span><span class="na">stream</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">flatMap</span><span class="p">(</span><span class="n">book</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">tags</span><span class="p">().</span><span class="na">stream</span><span class="p">())</span>
+<span class="w">        </span><span class="p">.</span><span class="na">distinct</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">toList</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>distinct</code> で重複を除くと、扱っているタグの一覧になります。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">渡す関数が返すもの</th>
+<th style="text-align: left;">使うメソッド</th>
+<th style="text-align: left;">例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">値 1 つ</td>
+<td style="text-align: left;"><code>map</code></td>
+<td style="text-align: left;">本から書名</td>
+</tr>
+<tr>
+<td style="text-align: left;">複数の値の並び</td>
+<td style="text-align: left;"><code>flatMap</code></td>
+<td style="text-align: left;">本からタグの並び</td>
+</tr>
+</tbody>
+</table>
+<p>迷ったら、結果の型を考えてください。<code>List&lt;List&lt;String&gt;&gt;</code> のような入れ子が現れ、その区切りが要らないなら、<code>flatMap</code> に変えます。</p>
+<h2 id="43">4.3 条件に合うかを調べる<a class="headerlink" href="#43" title="Permanent link">&para;</a></h2>
+<!-- source: apps/java/src/test/java/ch04/InventoryTest.java#match-test -->
+<div class="highlight"><pre><span></span><code><span class="nd">@Test</span>
+<span class="nd">@DisplayName</span><span class="p">(</span><span class="s">"在庫のない本や、特定のタグの本があるかを調べる"</span><span class="p">)</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">match</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">Inventory</span><span class="p">.</span><span class="na">allInStock</span><span class="p">(</span><span class="n">BOOKS</span><span class="p">)).</span><span class="na">isFalse</span><span class="p">();</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">Inventory</span><span class="p">.</span><span class="na">anyTagged</span><span class="p">(</span><span class="n">BOOKS</span><span class="p">,</span><span class="w"> </span><span class="s">"Haskell"</span><span class="p">)).</span><span class="na">isTrue</span><span class="p">();</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">Inventory</span><span class="p">.</span><span class="na">anyTagged</span><span class="p">(</span><span class="n">BOOKS</span><span class="p">,</span><span class="w"> </span><span class="s">"Rust"</span><span class="p">)).</span><span class="na">isFalse</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="nd">@Test</span>
+<span class="nd">@DisplayName</span><span class="p">(</span><span class="s">"本が 1 冊もなければ、すべて在庫ありと判定される"</span><span class="p">)</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">matchEmpty</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">Inventory</span><span class="p">.</span><span class="na">allInStock</span><span class="p">(</span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">())).</span><span class="na">isTrue</span><span class="p">();</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">Inventory</span><span class="p">.</span><span class="na">anyTagged</span><span class="p">(</span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(),</span><span class="w"> </span><span class="s">"Java"</span><span class="p">)).</span><span class="na">isFalse</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+<!-- source: apps/java/src/main/java/ch04/Inventory.java#match -->
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">allInStock</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="n">books</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">books</span><span class="p">.</span><span class="na">stream</span><span class="p">().</span><span class="na">allMatch</span><span class="p">(</span><span class="n">book</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">stock</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">anyTagged</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="n">books</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">tag</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">books</span><span class="p">.</span><span class="na">stream</span><span class="p">().</span><span class="na">anyMatch</span><span class="p">(</span><span class="n">book</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">tags</span><span class="p">().</span><span class="na">contains</span><span class="p">(</span><span class="n">tag</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>anyMatch</code> は「1 つでも合うか」、<code>allMatch</code> は「すべて合うか」、<code>noneMatch</code> は「1 つも合わないか」を調べます。どれも、答えが決まった時点で残りを調べません。</p>
+<p>2 つ目のテストに注意してください。本が 1 冊もなければ、<code>allMatch</code> は <code>true</code> を返します。「在庫のない本が 1 冊もない」と読み替えれば自然ですが、「すべて在庫あり」と画面に出してよいかは別の問題です。空のときの答えは、テストに書いて決めておきます。</p>
+<h2 id="44-2">4.4 在庫の有無で 2 つに分ける<a class="headerlink" href="#44-2" title="Permanent link">&para;</a></h2>
+<p>在庫のある本とない本に分けます。<code>filter</code> を 2 回使うと、条件を 2 度書くことになり、走査も 2 回になります。</p>
+<!-- source: apps/java/src/test/java/ch04/InventoryTest.java#partition-test -->
+<div class="highlight"><pre><span></span><code><span class="nd">@Test</span>
+<span class="nd">@DisplayName</span><span class="p">(</span><span class="s">"在庫の有無で書名を 2 つに分ける"</span><span class="p">)</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">titlesByAvailability</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">Inventory</span><span class="p">.</span><span class="na">titlesByAvailability</span><span class="p">(</span><span class="n">BOOKS</span><span class="p">)).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span>
+<span class="w">        </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"ラムダの森"</span><span class="p">,</span><span class="w"> </span><span class="s">"関数合成のレシピ"</span><span class="p">,</span><span class="w"> </span><span class="s">"はじめてのラムダ式"</span><span class="p">,</span><span class="w"> </span><span class="s">"型と証明"</span><span class="p">),</span>
+<span class="w">        </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"再帰の庭"</span><span class="p">)));</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">Inventory</span><span class="p">.</span><span class="na">titlesByAvailability</span><span class="p">(</span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">()))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">isEqualTo</span><span class="p">(</span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(),</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">()));</span>
+<span class="p">}</span>
+</code></pre></div>
+<!-- source: apps/java/src/main/java/ch04/Inventory.java#partition -->
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">Boolean</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="nf">titlesByAvailability</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="n">books</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">books</span><span class="p">.</span><span class="na">stream</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">collect</span><span class="p">(</span><span class="n">Collectors</span><span class="p">.</span><span class="na">partitioningBy</span><span class="p">(</span>
+<span class="w">            </span><span class="n">book</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">stock</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Collectors</span><span class="p">.</span><span class="na">mapping</span><span class="p">(</span><span class="n">Book</span><span class="p">::</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">Collectors</span><span class="p">.</span><span class="na">toList</span><span class="p">())));</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>partitioningBy</code> は、条件に合うものを <code>true</code>、合わないものを <code>false</code> のキーに分けます。<code>groupingBy(book -&gt; book.stock() &gt; 0)</code> でも似た結果になりますが、違いが 1 つあります。<code>partitioningBy</code> の結果には、<strong><code>true</code> と <code>false</code> の両方が必ずあります</strong>。該当する本がなくても空のリストが入るので、<code>get</code> の結果が <code>null</code> にはなりません。</p>
+<h2 id="45">4.5 タグごとに数える<a class="headerlink" href="#45" title="Permanent link">&para;</a></h2>
+<p>それぞれのタグが何冊に付いているかを数えます。</p>
+<!-- source: apps/java/src/test/java/ch04/InventoryTest.java#count-test -->
+<div class="highlight"><pre><span></span><code><span class="nd">@Test</span>
+<span class="nd">@DisplayName</span><span class="p">(</span><span class="s">"タグごとに本の数を数える"</span><span class="p">)</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">countByTag</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">Inventory</span><span class="p">.</span><span class="na">countByTag</span><span class="p">(</span><span class="n">BOOKS</span><span class="p">)).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"Java"</span><span class="p">,</span><span class="w"> </span><span class="mi">3L</span><span class="p">,</span><span class="w"> </span><span class="s">"入門"</span><span class="p">,</span><span class="w"> </span><span class="mi">2L</span><span class="p">,</span><span class="w"> </span><span class="s">"理論"</span><span class="p">,</span><span class="w"> </span><span class="mi">2L</span><span class="p">,</span><span class="w"> </span><span class="s">"Haskell"</span><span class="p">,</span><span class="w"> </span><span class="mi">1L</span><span class="p">,</span><span class="w"> </span><span class="s">"設計"</span><span class="p">,</span><span class="w"> </span><span class="mi">1L</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+<!-- source: apps/java/src/main/java/ch04/Inventory.java#count -->
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Long</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">countByTag</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="n">books</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">books</span><span class="p">.</span><span class="na">stream</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">flatMap</span><span class="p">(</span><span class="n">book</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">tags</span><span class="p">().</span><span class="na">stream</span><span class="p">())</span>
+<span class="w">        </span><span class="p">.</span><span class="na">collect</span><span class="p">(</span><span class="n">Collectors</span><span class="p">.</span><span class="na">groupingBy</span><span class="p">(</span><span class="n">Function</span><span class="p">.</span><span class="na">identity</span><span class="p">(),</span><span class="w"> </span><span class="n">Collectors</span><span class="p">.</span><span class="na">counting</span><span class="p">()));</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>タグを 1 列に並べ、タグ自身で分け、それぞれを数えます。<code>Function.identity()</code> は「受け取ったものをそのまま返す」関数で、<code>tag -&gt; tag</code> と同じです。</p>
+<p><code>counting</code> が返すのは <code>Long</code> です。そのため、テストの期待値も <code>3L</code> と書いています。<code>Integer</code> と比べると、値が同じでも等しくなりません。</p>
+<h2 id="46">4.6 出版社ごとに合計する<a class="headerlink" href="#46" title="Permanent link">&para;</a></h2>
+<p>出版社ごとに、在庫の金額（価格 × 在庫数）を合計します。</p>
+<!-- source: apps/java/src/test/java/ch04/InventoryTest.java#stock-value-test -->
+<div class="highlight"><pre><span></span><code><span class="nd">@Test</span>
+<span class="nd">@DisplayName</span><span class="p">(</span><span class="s">"出版社ごとに在庫の金額を合計する"</span><span class="p">)</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">stockValueByPublisher</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">Inventory</span><span class="p">.</span><span class="na">stockValueByPublisher</span><span class="p">(</span><span class="n">BOOKS</span><span class="p">)).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"青葉書房"</span><span class="p">,</span><span class="w"> </span><span class="mi">24_400</span><span class="p">,</span><span class="w"> </span><span class="s">"山吹社"</span><span class="p">,</span><span class="w"> </span><span class="mi">5_200</span><span class="p">,</span><span class="w"> </span><span class="s">"若草出版"</span><span class="p">,</span><span class="w"> </span><span class="mi">17_600</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+<!-- source: apps/java/src/main/java/ch04/Inventory.java#stock-value -->
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Integer</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">stockValueByPublisher</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="n">books</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">books</span><span class="p">.</span><span class="na">stream</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">collect</span><span class="p">(</span><span class="n">Collectors</span><span class="p">.</span><span class="na">groupingBy</span><span class="p">(</span>
+<span class="w">            </span><span class="nl">Book</span><span class="p">::</span><span class="n">publisher</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Collectors</span><span class="p">.</span><span class="na">summingInt</span><span class="p">(</span><span class="n">book</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">price</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">stock</span><span class="p">())));</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>下流のコレクターを <code>counting</code> から <code>summingInt</code> に替えただけです。ほかにも <code>averagingInt</code> や <code>summarizingInt</code>（4.1 の統計値を分類ごとに求める）があります。<strong>分け方と、まとめ方を別々に選べる</strong> ことが、この仕組みの利点です。</p>
+<h2 id="47">4.7 分けた後で、広げる、絞り込む<a class="headerlink" href="#47" title="Permanent link">&para;</a></h2>
+<h3 id="flatmapping">広げる: flatMapping<a class="headerlink" href="#flatmapping" title="Permanent link">&para;</a></h3>
+<p>出版社ごとに、扱うタグを重複なく集めます。</p>
+<!-- source: apps/java/src/test/java/ch04/InventoryTest.java#tags-by-publisher-test -->
+<div class="highlight"><pre><span></span><code><span class="nd">@Test</span>
+<span class="nd">@DisplayName</span><span class="p">(</span><span class="s">"出版社ごとに、扱うタグを重複なく集める"</span><span class="p">)</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">tagsByPublisher</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">Inventory</span><span class="p">.</span><span class="na">tagsByPublisher</span><span class="p">(</span><span class="n">BOOKS</span><span class="p">)).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"青葉書房"</span><span class="p">,</span><span class="w"> </span><span class="n">Set</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"Java"</span><span class="p">,</span><span class="w"> </span><span class="s">"入門"</span><span class="p">,</span><span class="w"> </span><span class="s">"設計"</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"山吹社"</span><span class="p">,</span><span class="w"> </span><span class="n">Set</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"理論"</span><span class="p">,</span><span class="w"> </span><span class="s">"Haskell"</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"若草出版"</span><span class="p">,</span><span class="w"> </span><span class="n">Set</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"Java"</span><span class="p">,</span><span class="w"> </span><span class="s">"入門"</span><span class="p">)));</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>先に <code>flatMap</code> でタグに変えてしまうと、出版社の情報が失われます。そこで、<strong>出版社で分けた後に</strong> タグへ広げます。</p>
+<!-- source: apps/java/src/main/java/ch04/Inventory.java#tags-by-publisher -->
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Set</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="nf">tagsByPublisher</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="n">books</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">books</span><span class="p">.</span><span class="na">stream</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">collect</span><span class="p">(</span><span class="n">Collectors</span><span class="p">.</span><span class="na">groupingBy</span><span class="p">(</span>
+<span class="w">            </span><span class="nl">Book</span><span class="p">::</span><span class="n">publisher</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Collectors</span><span class="p">.</span><span class="na">flatMapping</span><span class="p">(</span><span class="n">book</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">tags</span><span class="p">().</span><span class="na">stream</span><span class="p">(),</span><span class="w"> </span><span class="n">Collectors</span><span class="p">.</span><span class="na">toSet</span><span class="p">())));</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>mapping</code> を使うと、値は「タグのリストの集合」になってしまいます。<code>mapping</code> と <code>flatMapping</code> の違いは、<code>map</code> と <code>flatMap</code> の違いと同じです。</p>
+<h3 id="filtering">絞り込む: filtering<a class="headerlink" href="#filtering" title="Permanent link">&para;</a></h3>
+<p>3,000 円以上の書名を、出版社ごとに集めます。若草出版に該当する本はありませんが、「なし」と分かるように、空のリストを残します。</p>
+<!-- source: apps/java/src/test/java/ch04/InventoryTest.java#expensive-test -->
+<div class="highlight"><pre><span></span><code><span class="nd">@Test</span>
+<span class="nd">@DisplayName</span><span class="p">(</span><span class="s">"3,000 円以上の書名を出版社ごとに集める。該当がない出版社も残す"</span><span class="p">)</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">expensiveTitlesByPublisher</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">Inventory</span><span class="p">.</span><span class="na">expensiveTitlesByPublisher</span><span class="p">(</span><span class="n">BOOKS</span><span class="p">)).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"青葉書房"</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"関数合成のレシピ"</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"山吹社"</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"再帰の庭"</span><span class="p">,</span><span class="w"> </span><span class="s">"型と証明"</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"若草出版"</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">()));</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>空のマップを返す仮の実装では、次のように失敗します。</p>
+<div class="highlight"><pre><span></span><code>InventoryTest &gt; 3,000 円以上の書名を出版社ごとに集める。該当がない出版社も残す FAILED
+    expected: {"山吹社"=["再帰の庭", "型と証明"], "若草出版"=[], "青葉書房"=["関数合成のレシピ"]}
+     but was: {}
+</code></pre></div>
+<!-- source: apps/java/src/main/java/ch04/Inventory.java#expensive -->
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="nf">expensiveTitlesByPublisher</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="n">books</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">books</span><span class="p">.</span><span class="na">stream</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">collect</span><span class="p">(</span><span class="n">Collectors</span><span class="p">.</span><span class="na">groupingBy</span><span class="p">(</span>
+<span class="w">            </span><span class="nl">Book</span><span class="p">::</span><span class="n">publisher</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Collectors</span><span class="p">.</span><span class="na">filtering</span><span class="p">(</span>
+<span class="w">                </span><span class="n">book</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">price</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">3_000</span><span class="p">,</span>
+<span class="w">                </span><span class="n">Collectors</span><span class="p">.</span><span class="na">mapping</span><span class="p">(</span><span class="n">Book</span><span class="p">::</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">Collectors</span><span class="p">.</span><span class="na">toList</span><span class="p">()))));</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>絞り込む場所によって、結果が変わります。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">書き方</th>
+<th style="text-align: left;">若草出版の扱い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>stream().filter(…)</code> の後で <code>groupingBy</code></td>
+<td style="text-align: left;">本がなくなってから分けるので、キーごと消える</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>groupingBy</code> の下流で <code>filtering</code></td>
+<td style="text-align: left;">分けてから絞り込むので、空のリストが残る</td>
+</tr>
+</tbody>
+</table>
+<p>「該当なし」を見せたいかどうかで選んでください。</p>
+<h2 id="48-2">4.8 2 つの集計を同時に行う<a class="headerlink" href="#48-2" title="Permanent link">&para;</a></h2>
+<p>価格の範囲、つまり最安値と最高値を求めます。本が 1 冊もなければ、範囲はありません。</p>
+<!-- source: apps/java/src/main/java/ch04/PriceRange.java#price-range-type -->
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">record</span> <span class="nc">PriceRange</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">lowest</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">highest</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+</code></pre></div>
+<!-- source: apps/java/src/test/java/ch04/InventoryTest.java#price-range-test -->
+<div class="highlight"><pre><span></span><code><span class="nd">@Test</span>
+<span class="nd">@DisplayName</span><span class="p">(</span><span class="s">"最安値と最高値を同時に求める"</span><span class="p">)</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">priceRange</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">Inventory</span><span class="p">.</span><span class="na">priceRange</span><span class="p">(</span><span class="n">BOOKS</span><span class="p">)).</span><span class="na">contains</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PriceRange</span><span class="p">(</span><span class="mi">2_200</span><span class="p">,</span><span class="w"> </span><span class="mi">5_200</span><span class="p">));</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">Inventory</span><span class="p">.</span><span class="na">priceRange</span><span class="p">(</span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">())).</span><span class="na">isEmpty</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+<!-- source: apps/java/src/main/java/ch04/Inventory.java#price-range -->
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">Optional</span><span class="o">&lt;</span><span class="n">PriceRange</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">priceRange</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="n">books</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">books</span><span class="p">.</span><span class="na">stream</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">map</span><span class="p">(</span><span class="n">Book</span><span class="p">::</span><span class="n">price</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">collect</span><span class="p">(</span><span class="n">Collectors</span><span class="p">.</span><span class="na">teeing</span><span class="p">(</span>
+<span class="w">            </span><span class="n">Collectors</span><span class="p">.</span><span class="na">minBy</span><span class="p">(</span><span class="n">Integer</span><span class="p">::</span><span class="n">compare</span><span class="p">),</span>
+<span class="w">            </span><span class="n">Collectors</span><span class="p">.</span><span class="na">maxBy</span><span class="p">(</span><span class="n">Integer</span><span class="p">::</span><span class="n">compare</span><span class="p">),</span>
+<span class="w">            </span><span class="p">(</span><span class="n">lowest</span><span class="p">,</span><span class="w"> </span><span class="n">highest</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">lowest</span><span class="p">.</span><span class="na">flatMap</span><span class="p">(</span><span class="n">low</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                </span><span class="n">highest</span><span class="p">.</span><span class="na">map</span><span class="p">(</span><span class="n">high</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">PriceRange</span><span class="p">(</span><span class="n">low</span><span class="p">,</span><span class="w"> </span><span class="n">high</span><span class="p">)))));</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>teeing</code> は、流れてくる要素を 2 つのコレクターの両方に渡し、最後に 2 つの結果を合わせます。名前は、水道管を分ける T 字の継ぎ手に由来します。</p>
+<p><code>minBy</code> と <code>maxBy</code> の結果は、どちらも <code>Optional</code> です。最後の関数では、両方に値があるときだけ <code>PriceRange</code> を作っています。<code>Optional</code> にも <code>flatMap</code> があり、<code>Optional&lt;Optional&lt;…&gt;&gt;</code> という入れ子を防ぎます。Stream の <code>flatMap</code> と、考え方は同じです。</p>
+<p>整数の最小と最大だけなら、4.1 の <code>summaryStatistics</code> で十分です。<code>teeing</code> は、「件数と書名の一覧」や「条件に合う合計と、全体の合計」のように、専用のメソッドがない組み合わせで役立ちます。</p>
+<h2 id="49-6">4.9 比較: 6 言語ではこう書く<a class="headerlink" href="#49-6" title="Permanent link">&para;</a></h2>
+<h3 id="_1">共通の本質<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p>次の 3 つを、6 言語でも実装しました。</p>
+<ol>
+<li><code>countByTag</code>: 広げて、分けて、数える</li>
+<li><code>expensiveTitlesByPublisher</code>: 分けた後で絞り込み、該当なしも残す</li>
+<li><code>priceRange</code>: 2 つの集計を 1 つの結果にする</li>
+</ol>
+<p>Java は、<strong>分けた後の処理をコレクターとして組み立て、1 つの <code>collect</code> に渡します</strong>。ほかの言語の多くは、いったんマップを作り、続けてその値を変えます。後者の代表として Kotlin を、また別の考え方として Haskell を取り上げます。</p>
+<h3 id="kotlin">Kotlin: マップを作ってから変える<a class="headerlink" href="#kotlin" title="Permanent link">&para;</a></h3>
+<!-- source: apps/kotlin/src/main/kotlin/ch04/Inventory.kt#book -->
+<div class="highlight"><pre><span></span><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Book</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">title</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">publisher</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">price</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">stock</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">tags</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">)</span>
+</code></pre></div>
+<!-- source: apps/kotlin/src/main/kotlin/ch04/Inventory.kt#count -->
+<div class="highlight"><pre><span></span><code><span class="kd">fun</span><span class="w"> </span><span class="nf">countByTag</span><span class="p">(</span><span class="n">books</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="p">):</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Int</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">books</span><span class="p">.</span><span class="na">flatMap</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">tags</span><span class="w"> </span><span class="p">}.</span><span class="na">groupingBy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">}.</span><span class="na">eachCount</span><span class="p">()</span>
+</code></pre></div>
+<p><code>flatMap</code> で 1 列にし、<code>groupingBy</code> と <code>eachCount</code> で数えます。リストの <code>flatMap</code> は、Stream ではなくリストを返す関数を受け取ります。</p>
+<!-- source: apps/kotlin/src/main/kotlin/ch04/Inventory.kt#expensive -->
+<div class="highlight"><pre><span></span><code><span class="kd">fun</span><span class="w"> </span><span class="nf">expensiveTitlesByPublisher</span><span class="p">(</span><span class="n">books</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="p">):</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">books</span><span class="p">.</span><span class="na">groupBy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">publisher</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">mapValues</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">group</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">group</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">price</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">3</span><span class="n">_000</span><span class="w"> </span><span class="p">}.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">title</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p><code>groupBy</code> でいったんマップを作り、<code>mapValues</code> で値を変えます。マップの値は本のリストなので、<code>filter</code> と <code>map</code> をそのまま使えます。</p>
+<!-- source: apps/kotlin/src/main/kotlin/ch04/Inventory.kt#price-range -->
+<div class="highlight"><pre><span></span><code><span class="kd">fun</span><span class="w"> </span><span class="nf">priceRange</span><span class="p">(</span><span class="n">books</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="p">):</span><span class="w"> </span><span class="n">PriceRange?</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">books</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">PriceRange</span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">price</span><span class="p">,</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">price</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">reduceOrNull</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">PriceRange</span><span class="p">(</span><span class="n">minOf</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="na">lowest</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="na">lowest</span><span class="p">),</span><span class="w"> </span><span class="n">maxOf</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="na">highest</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="na">highest</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>1 冊ずつを「最安値と最高値が同じ範囲」に変え、2 つの範囲を 1 つに合わせていきます。<code>reduceOrNull</code> は、空なら <code>null</code> を返します。</p>
+<h3 id="haskell">Haskell: 合わせ方を持つ型を選ぶ<a class="headerlink" href="#haskell" title="Permanent link">&para;</a></h3>
+<!-- source: apps/haskell/src/Ch04/Inventory.hs#book -->
+<div class="highlight"><pre><span></span><code><span class="kr">data</span><span class="w"> </span><span class="kt">Book</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="kt">Book</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">title</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">String</span>
+<span class="w">  </span><span class="p">,</span><span class="w"> </span><span class="n">publisher</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">String</span>
+<span class="w">  </span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">Int</span>
+<span class="w">  </span><span class="p">,</span><span class="w"> </span><span class="n">stock</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">Int</span>
+<span class="w">  </span><span class="p">,</span><span class="w"> </span><span class="n">tags</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="p">[</span><span class="kt">String</span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+</code></pre></div>
+<!-- source: apps/haskell/src/Ch04/Inventory.hs#count -->
+<div class="highlight"><pre><span></span><code><span class="nf">countByTag</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="p">[</span><span class="kt">Book</span><span class="p">]</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Map</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="kt">Int</span>
+<span class="nf">countByTag</span><span class="w"> </span><span class="n">books</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="kt">Map</span><span class="o">.</span><span class="n">fromListWith</span><span class="w"> </span><span class="p">(</span><span class="o">+</span><span class="p">)</span><span class="w"> </span><span class="p">[(</span><span class="n">tag</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">book</span><span class="w"> </span><span class="ow">&lt;-</span><span class="w"> </span><span class="n">books</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="w"> </span><span class="ow">&lt;-</span><span class="w"> </span><span class="n">tags</span><span class="w"> </span><span class="n">book</span><span class="p">]</span>
+</code></pre></div>
+<p>内包表記で「タグ、1」の組を作り、同じタグの数を <code>+</code> で合わせます。「本を取り出し、そのタグを取り出す」という 2 段の取り出しが、<code>flatMap</code> に当たります。</p>
+<!-- source: apps/haskell/src/Ch04/Inventory.hs#expensive -->
+<div class="highlight"><pre><span></span><code><span class="nf">expensiveTitlesByPublisher</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="p">[</span><span class="kt">Book</span><span class="p">]</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Map</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="p">[</span><span class="kt">String</span><span class="p">]</span>
+<span class="nf">expensiveTitlesByPublisher</span><span class="w"> </span><span class="n">books</span><span class="w"> </span><span class="ow">=</span>
+<span class="w">  </span><span class="kt">Map</span><span class="o">.</span><span class="n">fromListWith</span><span class="w"> </span><span class="p">(</span><span class="n">flip</span><span class="w"> </span><span class="p">(</span><span class="o">&lt;&gt;</span><span class="p">))</span><span class="w"> </span><span class="p">[(</span><span class="n">publisher</span><span class="w"> </span><span class="n">book</span><span class="p">,</span><span class="w"> </span><span class="n">expensiveTitle</span><span class="w"> </span><span class="n">book</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">book</span><span class="w"> </span><span class="ow">&lt;-</span><span class="w"> </span><span class="n">books</span><span class="p">]</span>
+<span class="w">  </span><span class="kr">where</span>
+<span class="w">    </span><span class="n">expensiveTitle</span><span class="w"> </span><span class="n">book</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="p">[</span><span class="n">title</span><span class="w"> </span><span class="n">book</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">price</span><span class="w"> </span><span class="n">book</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">3000</span><span class="p">]</span>
+</code></pre></div>
+<p>本を <code>[書名]</code> か空のリスト <code>[]</code> に変えてから、出版社ごとに <code>&lt;&gt;</code> でつなぎます。空のリストをつないでも結果は変わりませんが、出版社のキーは残ります。絞り込みを特別な操作にせず、<strong>0 個か 1 個のリスト</strong> で表しています。</p>
+<!-- source: apps/haskell/src/Ch04/Inventory.hs#price-range -->
+<div class="highlight"><pre><span></span><code><span class="nf">priceRange</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="p">[</span><span class="kt">Book</span><span class="p">]</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Maybe</span><span class="w"> </span><span class="kt">PriceRange</span>
+<span class="nf">priceRange</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="n">fmap</span><span class="w"> </span><span class="n">toRange</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="n">foldMap</span><span class="w"> </span><span class="p">(</span><span class="nf">\</span><span class="n">book</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Just</span><span class="w"> </span><span class="p">(</span><span class="kt">Min</span><span class="w"> </span><span class="p">(</span><span class="n">price</span><span class="w"> </span><span class="n">book</span><span class="p">),</span><span class="w"> </span><span class="kt">Max</span><span class="w"> </span><span class="p">(</span><span class="n">price</span><span class="w"> </span><span class="n">book</span><span class="p">)))</span>
+<span class="w">  </span><span class="kr">where</span>
+<span class="w">    </span><span class="n">toRange</span><span class="w"> </span><span class="p">(</span><span class="kt">Min</span><span class="w"> </span><span class="n">low</span><span class="p">,</span><span class="w"> </span><span class="kt">Max</span><span class="w"> </span><span class="n">high</span><span class="p">)</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="kt">PriceRange</span><span class="w"> </span><span class="n">low</span><span class="w"> </span><span class="n">high</span>
+</code></pre></div>
+<p><code>Min</code> は「合わせると小さいほうが残る」型、<code>Max</code> は「合わせると大きいほうが残る」型です。<code>foldMap</code> は、各要素を変えながら 1 つに合わせます。組にした <code>(Min, Max)</code> は、それぞれの規則で同時に合わせられます。<code>teeing</code> に当たる専用の関数がなくても、<strong>合わせ方を持つ型を並べるだけ</strong> で、2 つの集計が 1 回の走査で済みます。空のリストの結果は <code>Nothing</code> です。</p>
+<h3 id="4_1">そのほかの 4 言語<a class="headerlink" href="#4_1" title="Permanent link">&para;</a></h3>
+<details>
+<summary>Scala</summary>
+<!-- source: apps/scala/src/main/scala/ch04/Inventory.scala#book -->
+<div class="highlight"><pre><span></span><code><span class="k">case</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Book</span><span class="p">(</span><span class="n">title</span><span class="p">:</span><span class="w"> </span><span class="nc">String</span><span class="p">,</span><span class="w"> </span><span class="n">publisher</span><span class="p">:</span><span class="w"> </span><span class="nc">String</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="p">:</span><span class="w"> </span><span class="nc">Int</span><span class="p">,</span><span class="w"> </span><span class="n">stock</span><span class="p">:</span><span class="w"> </span><span class="nc">Int</span><span class="p">,</span><span class="w"> </span><span class="n">tags</span><span class="p">:</span><span class="w"> </span><span class="nc">List</span><span class="p">[</span><span class="nc">String</span><span class="p">])</span>
+</code></pre></div>
+<!-- source: apps/scala/src/main/scala/ch04/Inventory.scala#count -->
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">countByTag</span><span class="p">(</span><span class="n">books</span><span class="p">:</span><span class="w"> </span><span class="nc">List</span><span class="p">[</span><span class="nc">Book</span><span class="p">]):</span><span class="w"> </span><span class="nc">Map</span><span class="p">[</span><span class="nc">String</span><span class="p">,</span><span class="w"> </span><span class="nc">Int</span><span class="p">]</span><span class="w"> </span><span class="o">=</span>
+<span class="w">  </span><span class="n">books</span><span class="p">.</span><span class="n">flatMap</span><span class="p">(</span><span class="n">_</span><span class="p">.</span><span class="n">tags</span><span class="p">).</span><span class="n">groupMapReduce</span><span class="p">(</span><span class="n">identity</span><span class="p">)(</span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)(</span><span class="n">_</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">_</span><span class="p">)</span>
+</code></pre></div>
+<p><code>groupMapReduce</code> は、「分ける、変える、合わせる」を一度に行います。タグ自身で分け、1 に変え、足し合わせます。</p>
+<!-- source: apps/scala/src/main/scala/ch04/Inventory.scala#expensive -->
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">expensiveTitlesByPublisher</span><span class="p">(</span><span class="n">books</span><span class="p">:</span><span class="w"> </span><span class="nc">List</span><span class="p">[</span><span class="nc">Book</span><span class="p">]):</span><span class="w"> </span><span class="nc">Map</span><span class="p">[</span><span class="nc">String</span><span class="p">,</span><span class="w"> </span><span class="nc">List</span><span class="p">[</span><span class="nc">String</span><span class="p">]]</span><span class="w"> </span><span class="o">=</span>
+<span class="w">  </span><span class="n">books</span>
+<span class="w">    </span><span class="p">.</span><span class="n">groupBy</span><span class="p">(</span><span class="n">_</span><span class="p">.</span><span class="n">publisher</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">map</span><span class="p">((</span><span class="n">publisher</span><span class="p">,</span><span class="w"> </span><span class="n">group</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">publisher</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">group</span><span class="p">.</span><span class="n">filter</span><span class="p">(</span><span class="n">_</span><span class="p">.</span><span class="n">price</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">3000</span><span class="p">).</span><span class="n">map</span><span class="p">(</span><span class="n">_</span><span class="p">.</span><span class="n">title</span><span class="p">))</span>
+</code></pre></div>
+<p><code>groupBy</code> の後、マップの <code>map</code> で値を変えます。</p>
+<!-- source: apps/scala/src/main/scala/ch04/Inventory.scala#price-range -->
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">priceRange</span><span class="p">(</span><span class="n">books</span><span class="p">:</span><span class="w"> </span><span class="nc">List</span><span class="p">[</span><span class="nc">Book</span><span class="p">]):</span><span class="w"> </span><span class="nc">Option</span><span class="p">[</span><span class="nc">PriceRange</span><span class="p">]</span><span class="w"> </span><span class="o">=</span>
+<span class="w">  </span><span class="n">books</span>
+<span class="w">    </span><span class="p">.</span><span class="n">map</span><span class="p">(</span><span class="n">book</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nc">PriceRange</span><span class="p">(</span><span class="n">book</span><span class="p">.</span><span class="n">price</span><span class="p">,</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="n">price</span><span class="p">))</span>
+<span class="w">    </span><span class="p">.</span><span class="n">reduceOption</span><span class="p">((</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nc">PriceRange</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">lowest</span><span class="w"> </span><span class="n">min</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">lowest</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">highest</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">highest</span><span class="p">))</span>
+</code></pre></div>
+<p><code>reduceOption</code> は、空なら <code>None</code> を返します。</p>
+</details>
+<details>
+<summary>Clojure</summary>
+<!-- source: apps/clojure/test/ch04/inventory_test.clj#book -->
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="k">def </span><span class="nv">books</span>
+<span class="w">  </span><span class="p">[{</span><span class="ss">:title</span><span class="w"> </span><span class="s">"ラムダの森"</span><span class="w"> </span><span class="ss">:publisher</span><span class="w"> </span><span class="s">"青葉書房"</span><span class="w"> </span><span class="ss">:price</span><span class="w"> </span><span class="mi">2800</span><span class="w"> </span><span class="ss">:stock</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="ss">:tags</span><span class="w"> </span><span class="p">[</span><span class="s">"Java"</span><span class="w"> </span><span class="s">"入門"</span><span class="p">]}</span>
+<span class="w">   </span><span class="p">{</span><span class="ss">:title</span><span class="w"> </span><span class="s">"再帰の庭"</span><span class="w"> </span><span class="ss">:publisher</span><span class="w"> </span><span class="s">"山吹社"</span><span class="w"> </span><span class="ss">:price</span><span class="w"> </span><span class="mi">3600</span><span class="w"> </span><span class="ss">:stock</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="ss">:tags</span><span class="w"> </span><span class="p">[</span><span class="s">"理論"</span><span class="w"> </span><span class="s">"Haskell"</span><span class="p">]}</span>
+<span class="w">   </span><span class="p">{</span><span class="ss">:title</span><span class="w"> </span><span class="s">"関数合成のレシピ"</span><span class="w"> </span><span class="ss">:publisher</span><span class="w"> </span><span class="s">"青葉書房"</span><span class="w"> </span><span class="ss">:price</span><span class="w"> </span><span class="mi">3200</span><span class="w"> </span><span class="ss">:stock</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="ss">:tags</span><span class="w"> </span><span class="p">[</span><span class="s">"Java"</span><span class="w"> </span><span class="s">"設計"</span><span class="p">]}</span>
+<span class="w">   </span><span class="p">{</span><span class="ss">:title</span><span class="w"> </span><span class="s">"はじめてのラムダ式"</span><span class="w"> </span><span class="ss">:publisher</span><span class="w"> </span><span class="s">"若草出版"</span><span class="w"> </span><span class="ss">:price</span><span class="w"> </span><span class="mi">2200</span><span class="w"> </span><span class="ss">:stock</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="ss">:tags</span><span class="w"> </span><span class="p">[</span><span class="s">"Java"</span><span class="w"> </span><span class="s">"入門"</span><span class="p">]}</span>
+<span class="w">   </span><span class="p">{</span><span class="ss">:title</span><span class="w"> </span><span class="s">"型と証明"</span><span class="w"> </span><span class="ss">:publisher</span><span class="w"> </span><span class="s">"山吹社"</span><span class="w"> </span><span class="ss">:price</span><span class="w"> </span><span class="mi">5200</span><span class="w"> </span><span class="ss">:stock</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="ss">:tags</span><span class="w"> </span><span class="p">[</span><span class="s">"理論"</span><span class="p">]}])</span>
+</code></pre></div>
+<!-- source: apps/clojure/src/ch04/inventory.clj#count -->
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">count-by-tag</span><span class="w"> </span><span class="p">[</span><span class="nv">books</span><span class="p">]</span>
+<span class="w">  </span><span class="p">(</span><span class="nf">frequencies</span><span class="w"> </span><span class="p">(</span><span class="nb">mapcat </span><span class="ss">:tags</span><span class="w"> </span><span class="nv">books</span><span class="p">)))</span>
+</code></pre></div>
+<p><code>mapcat</code> が <code>flatMap</code>、<code>frequencies</code> が「出現回数を数える」に当たります。数えること自体が、標準の関数です。</p>
+<!-- source: apps/clojure/src/ch04/inventory.clj#expensive -->
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">expensive-titles-by-publisher</span><span class="w"> </span><span class="p">[</span><span class="nv">books</span><span class="p">]</span>
+<span class="w">  </span><span class="p">(</span><span class="nf">update-vals</span><span class="w"> </span><span class="p">(</span><span class="nf">group-by</span><span class="w"> </span><span class="ss">:publisher</span><span class="w"> </span><span class="nv">books</span><span class="p">)</span>
+<span class="w">               </span><span class="p">(</span><span class="k">fn </span><span class="p">[</span><span class="nv">group</span><span class="p">]</span>
+<span class="w">                 </span><span class="p">(</span><span class="nf">-&gt;&gt;</span><span class="w"> </span><span class="nv">group</span>
+<span class="w">                      </span><span class="p">(</span><span class="nb">filter </span><span class="o">#</span><span class="p">(</span><span class="nb">&gt;= </span><span class="p">(</span><span class="ss">:price</span><span class="w"> </span><span class="nv">%</span><span class="p">)</span><span class="w"> </span><span class="mi">3000</span><span class="p">))</span>
+<span class="w">                      </span><span class="p">(</span><span class="nb">map </span><span class="ss">:title</span><span class="p">)))))</span>
+</code></pre></div>
+<p><code>group-by</code> の後、<code>update-vals</code> で値を変えます。</p>
+<!-- source: apps/clojure/src/ch04/inventory.clj#price-range -->
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">price-range</span><span class="w"> </span><span class="p">[</span><span class="nv">books</span><span class="p">]</span>
+<span class="w">  </span><span class="p">(</span><span class="nb">when </span><span class="p">(</span><span class="nb">seq </span><span class="nv">books</span><span class="p">)</span>
+<span class="w">    </span><span class="p">(</span><span class="nb">zipmap </span><span class="p">[</span><span class="ss">:lowest</span><span class="w"> </span><span class="ss">:highest</span><span class="p">]</span>
+<span class="w">            </span><span class="p">(</span><span class="nb">apply </span><span class="p">(</span><span class="nf">juxt</span><span class="w"> </span><span class="nb">min </span><span class="nv">max</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nb">map </span><span class="ss">:price</span><span class="w"> </span><span class="nv">books</span><span class="p">)))))</span>
+</code></pre></div>
+<p><code>juxt</code> で <code>min</code> と <code>max</code> を並べ、同じ価格の列に適用します。<code>zipmap</code> は、キーの列と値の列からマップを作ります。空のときは <code>when</code> が <code>nil</code> を返します。</p>
+</details>
+<details>
+<summary>F#</summary>
+<!-- source: apps/fsharp/src/Ch04/Inventory.fs#book -->
+<div class="highlight"><pre><span></span><code><span class="k">type</span><span class="w"> </span><span class="nc">Book</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="o">{</span><span class="w"> </span><span class="n">Title</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span>
+<span class="w">      </span><span class="n">Publisher</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span>
+<span class="w">      </span><span class="n">Price</span><span class="o">:</span><span class="w"> </span><span class="n">int</span>
+<span class="w">      </span><span class="n">Stock</span><span class="o">:</span><span class="w"> </span><span class="n">int</span>
+<span class="w">      </span><span class="n">Tags</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="kt">list</span><span class="w"> </span><span class="o">}</span>
+</code></pre></div>
+<!-- source: apps/fsharp/src/Ch04/Inventory.fs#count -->
+<div class="highlight"><pre><span></span><code><span class="k">let</span><span class="w"> </span><span class="nv">countByTag</span><span class="w"> </span><span class="o">(</span><span class="n">books</span><span class="o">:</span><span class="w"> </span><span class="n">Book</span><span class="w"> </span><span class="kt">list</span><span class="o">)</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">books</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nn">List</span><span class="p">.</span><span class="n">collect</span><span class="w"> </span><span class="o">_.</span><span class="n">Tags</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nn">List</span><span class="p">.</span><span class="n">countBy</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nn">Map</span><span class="p">.</span><span class="n">ofList</span>
+</code></pre></div>
+<p><code>List.collect</code> が <code>flatMap</code> に、<code>List.countBy</code> が <code>groupingBy</code> と <code>counting</code> の組み合わせに当たります。</p>
+<!-- source: apps/fsharp/src/Ch04/Inventory.fs#expensive -->
+<div class="highlight"><pre><span></span><code><span class="k">let</span><span class="w"> </span><span class="nv">expensiveTitlesByPublisher</span><span class="w"> </span><span class="o">(</span><span class="n">books</span><span class="o">:</span><span class="w"> </span><span class="n">Book</span><span class="w"> </span><span class="kt">list</span><span class="o">)</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">books</span>
+<span class="w">    </span><span class="o">|&gt;</span><span class="w"> </span><span class="nn">List</span><span class="p">.</span><span class="n">groupBy</span><span class="w"> </span><span class="o">_.</span><span class="n">Publisher</span>
+<span class="w">    </span><span class="o">|&gt;</span><span class="w"> </span><span class="nn">List</span><span class="p">.</span><span class="n">map</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="o">(</span><span class="n">publisher</span><span class="o">,</span><span class="w"> </span><span class="n">group</span><span class="o">)</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">publisher</span><span class="o">,</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nn">List</span><span class="p">.</span><span class="n">filter</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">book</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">book</span><span class="o">.</span><span class="n">Price</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">3000</span><span class="o">)</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nn">List</span><span class="p">.</span><span class="n">map</span><span class="w"> </span><span class="o">_.</span><span class="n">Title</span><span class="o">)</span>
+<span class="w">    </span><span class="o">|&gt;</span><span class="w"> </span><span class="nn">Map</span><span class="p">.</span><span class="n">ofList</span>
+</code></pre></div>
+<p><code>(出版社, 本のリスト)</code> の組を、<code>List.map</code> で変えます。</p>
+<!-- source: apps/fsharp/src/Ch04/Inventory.fs#price-range -->
+<div class="highlight"><pre><span></span><code><span class="k">let</span><span class="w"> </span><span class="nv">priceRange</span><span class="w"> </span><span class="o">(</span><span class="n">books</span><span class="o">:</span><span class="w"> </span><span class="n">Book</span><span class="w"> </span><span class="kt">list</span><span class="o">)</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">let</span><span class="w"> </span><span class="nv">merge</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="o">{</span><span class="w"> </span><span class="n">Lowest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">min</span><span class="w"> </span><span class="n">a</span><span class="o">.</span><span class="n">Lowest</span><span class="w"> </span><span class="n">b</span><span class="o">.</span><span class="n">Lowest</span>
+<span class="w">          </span><span class="n">Highest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="n">a</span><span class="o">.</span><span class="n">Highest</span><span class="w"> </span><span class="n">b</span><span class="o">.</span><span class="n">Highest</span><span class="w"> </span><span class="o">}</span>
+
+<span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="n">books</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nn">List</span><span class="p">.</span><span class="n">map</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">book</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">Lowest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">book</span><span class="o">.</span><span class="n">Price</span><span class="o">;</span><span class="w"> </span><span class="n">Highest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">book</span><span class="o">.</span><span class="n">Price</span><span class="w"> </span><span class="o">})</span><span class="w"> </span><span class="k">with</span>
+<span class="w">    </span><span class="o">|</span><span class="w"> </span><span class="bp">[]</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">None</span>
+<span class="w">    </span><span class="o">|</span><span class="w"> </span><span class="n">ranges</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Some</span><span class="o">(</span><span class="nn">List</span><span class="p">.</span><span class="n">reduce</span><span class="w"> </span><span class="n">merge</span><span class="w"> </span><span class="n">ranges</span><span class="o">)</span>
+</code></pre></div>
+<p><code>List.reduce</code> は空のリストで例外を投げるので、先に <code>match</code> で空の場合を分けます。</p>
+</details>
+<details>
+<summary>Rust</summary>
+<!-- source: apps/rust/src/ch04.rs#book -->
+<div class="highlight"><pre><span></span><code><span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Book</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">title</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">publisher</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">price</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">stock</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">tags</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="p">}</span>
+</code></pre></div>
+<!-- source: apps/rust/src/ch04.rs#count -->
+<div class="highlight"><pre><span></span><code><span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">count_by_tag</span><span class="p">(</span><span class="n">books</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="n">Book</span><span class="p">])</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">BTreeMap</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="kt">u32</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">books</span>
+<span class="w">        </span><span class="p">.</span><span class="n">iter</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="n">flat_map</span><span class="p">(</span><span class="o">|</span><span class="n">book</span><span class="o">|</span><span class="w"> </span><span class="o">&amp;</span><span class="n">book</span><span class="p">.</span><span class="n">tags</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">fold</span><span class="p">(</span><span class="n">BTreeMap</span><span class="p">::</span><span class="n">new</span><span class="p">(),</span><span class="w"> </span><span class="o">|</span><span class="k">mut</span><span class="w"> </span><span class="n">counts</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="o">*</span><span class="n">counts</span><span class="p">.</span><span class="n">entry</span><span class="p">(</span><span class="n">tag</span><span class="p">.</span><span class="n">as_str</span><span class="p">()).</span><span class="n">or_default</span><span class="p">()</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">            </span><span class="n">counts</span>
+<span class="w">        </span><span class="p">})</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>flat_map</code> で 1 列にし、<code>fold</code> でマップに数えていきます。<code>or_default</code> は、まだないキーに既定値の 0 を入れます。</p>
+<!-- source: apps/rust/src/ch04.rs#expensive -->
+<div class="highlight"><pre><span></span><code><span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">expensive_titles_by_publisher</span><span class="p">(</span><span class="n">books</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="n">Book</span><span class="p">])</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">BTreeMap</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">books</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">fold</span><span class="p">(</span><span class="n">BTreeMap</span><span class="p">::</span><span class="n">new</span><span class="p">(),</span><span class="w"> </span><span class="o">|</span><span class="k">mut</span><span class="w"> </span><span class="n">titles</span><span class="p">,</span><span class="w"> </span><span class="n">book</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">group</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">titles</span><span class="p">.</span><span class="n">entry</span><span class="p">(</span><span class="n">book</span><span class="p">.</span><span class="n">publisher</span><span class="p">.</span><span class="n">as_str</span><span class="p">()).</span><span class="n">or_default</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="n">price</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">3000</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">group</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">book</span><span class="p">.</span><span class="n">title</span><span class="p">.</span><span class="n">as_str</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">titles</span>
+<span class="w">    </span><span class="p">})</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>出版社の <code>entry</code> を先に作るので、該当する本がなくても、空の <code>Vec</code> が残ります。条件に合うときだけ書名を加えます。</p>
+<!-- source: apps/rust/src/ch04.rs#price-range -->
+<div class="highlight"><pre><span></span><code><span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">price_range</span><span class="p">(</span><span class="n">books</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="n">Book</span><span class="p">])</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">PriceRange</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">books</span>
+<span class="w">        </span><span class="p">.</span><span class="n">iter</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="n">book</span><span class="o">|</span><span class="w"> </span><span class="n">PriceRange</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">lowest</span><span class="p">:</span><span class="w"> </span><span class="nc">book</span><span class="p">.</span><span class="n">price</span><span class="p">,</span>
+<span class="w">            </span><span class="n">highest</span><span class="p">:</span><span class="w"> </span><span class="nc">book</span><span class="p">.</span><span class="n">price</span><span class="p">,</span>
+<span class="w">        </span><span class="p">})</span>
+<span class="w">        </span><span class="p">.</span><span class="n">reduce</span><span class="p">(</span><span class="o">|</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">|</span><span class="w"> </span><span class="n">PriceRange</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">lowest</span><span class="p">:</span><span class="w"> </span><span class="nc">a</span><span class="p">.</span><span class="n">lowest</span><span class="p">.</span><span class="n">min</span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="n">lowest</span><span class="p">),</span>
+<span class="w">            </span><span class="n">highest</span><span class="p">:</span><span class="w"> </span><span class="nc">a</span><span class="p">.</span><span class="n">highest</span><span class="p">.</span><span class="n">max</span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="n">highest</span><span class="p">),</span>
+<span class="w">        </span><span class="p">})</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>イテレータの <code>reduce</code> は <code>Option</code> を返します。</p>
+</details>
+<h2 id="410">4.10 比較から見えること<a class="headerlink" href="#410" title="Permanent link">&para;</a></h2>
+<h3 id="_2">部品の対応<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">言語</th>
+<th style="text-align: left;">広げる</th>
+<th style="text-align: left;">数える</th>
+<th style="text-align: left;">分けた値を変える</th>
+<th style="text-align: left;">2 つを同時に</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Java</td>
+<td style="text-align: left;"><code>flatMap</code></td>
+<td style="text-align: left;"><code>counting</code></td>
+<td style="text-align: left;">下流のコレクター</td>
+<td style="text-align: left;"><code>teeing</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Kotlin</td>
+<td style="text-align: left;"><code>flatMap</code></td>
+<td style="text-align: left;"><code>eachCount</code></td>
+<td style="text-align: left;"><code>mapValues</code></td>
+<td style="text-align: left;"><code>reduceOrNull</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Scala</td>
+<td style="text-align: left;"><code>flatMap</code></td>
+<td style="text-align: left;"><code>groupMapReduce</code></td>
+<td style="text-align: left;"><code>map</code></td>
+<td style="text-align: left;"><code>reduceOption</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Haskell</td>
+<td style="text-align: left;">内包表記</td>
+<td style="text-align: left;"><code>fromListWith (+)</code></td>
+<td style="text-align: left;">組を作るときに変える</td>
+<td style="text-align: left;"><code>foldMap</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Clojure</td>
+<td style="text-align: left;"><code>mapcat</code></td>
+<td style="text-align: left;"><code>frequencies</code></td>
+<td style="text-align: left;"><code>update-vals</code></td>
+<td style="text-align: left;"><code>juxt</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">F#</td>
+<td style="text-align: left;"><code>List.collect</code></td>
+<td style="text-align: left;"><code>List.countBy</code></td>
+<td style="text-align: left;"><code>List.map</code></td>
+<td style="text-align: left;"><code>List.reduce</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Rust</td>
+<td style="text-align: left;"><code>flat_map</code></td>
+<td style="text-align: left;"><code>fold</code></td>
+<td style="text-align: left;"><code>fold</code> の中で変える</td>
+<td style="text-align: left;"><code>reduce</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_3">組み立ててから流すか、流してから変えるか<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Java の下流のコレクター</strong> は、途中のリストを作らずに済み、並列にも実行できます。その代わり、処理が内側へ入れ子になり、読む順番と実行の順番がずれます</li>
+<li><strong>マップを作ってから変える書き方</strong> は、上から順に読めます。その代わり、途中のマップとリストが作られます</li>
+</ul>
+<p>Java でも、<code>collect</code> でマップを作り、<code>entrySet().stream()</code> で続けて変えることはできます。第 3 章の <code>priciestByCategory</code> がその例です。入れ子が 3 段を超えたら、この書き方に分けるか、下流のコレクターに名前を付けると読みやすくなります。</p>
+<h3 id="java">Java での指針<a class="headerlink" href="#java" title="Permanent link">&para;</a></h3>
+<ol>
+<li>分類ごとの集計は、まず「何で分けるか」と「どうまとめるか」に分けて考える</li>
+<li>絞り込みは、該当のない分類を残すなら <code>filtering</code>、消してよいなら先に <code>filter</code> を使う</li>
+<li>2 つに分けるだけなら <code>partitioningBy</code> を使う。両方のキーが必ずそろう</li>
+<li>空のときの結果をテストに書く。<code>allMatch</code>・<code>average</code>・<code>min</code> は、空のときの答えが直感と違うことがある</li>
+</ol>
+<h2 id="411">4.11 まとめ<a class="headerlink" href="#411" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>summaryStatistics</code> は、1 回の走査で 5 つの統計値を求めます</li>
+<li>1 つの要素から並びを取り出すときは <code>flatMap</code> を、分類の後なら <code>flatMapping</code> を使います</li>
+<li><code>groupingBy</code> の下流に <code>counting</code>・<code>summingInt</code>・<code>filtering</code> などを選び、分け方とまとめ方を組み合わせます</li>
+<li><code>teeing</code> は、2 つのコレクターの結果を 1 つにします</li>
+<li>ほかの言語の多くは、マップを作ってから値を変えます。Java のコレクターは、変え方を先に組み立ててから 1 度に流します</li>
+</ul>
+<p>ここまでの 4 章で、データを扱う道具がそろいました。次の第 5 章からは、ラムダ式を <strong>設計</strong> に使います。価格の取得方法を外から渡し、値引きの規則を部品として重ねます。</p>
+<h2 id="412">4.12 演習問題<a class="headerlink" href="#412" title="Permanent link">&para;</a></h2>
+<h3 id="1">問題 1<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>出版社ごとに平均価格を求める <code>averagePriceByPublisher</code> を書いてください。</p>
+<details>
+<summary>解答例</summary>
+<!-- source: apps/java/src/test/java/ch04/ExercisesTest.java#average-test -->
+<div class="highlight"><pre><span></span><code><span class="nd">@Test</span>
+<span class="nd">@DisplayName</span><span class="p">(</span><span class="s">"出版社ごとに平均価格を求める"</span><span class="p">)</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">averagePriceByPublisher</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">Exercises</span><span class="p">.</span><span class="na">averagePriceByPublisher</span><span class="p">(</span><span class="n">BOOKS</span><span class="p">))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">isEqualTo</span><span class="p">(</span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"青葉書房"</span><span class="p">,</span><span class="w"> </span><span class="mf">3_000.0</span><span class="p">,</span><span class="w"> </span><span class="s">"山吹社"</span><span class="p">,</span><span class="w"> </span><span class="mf">3_600.0</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+<!-- source: apps/java/src/main/java/ch04/Exercises.java#average -->
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Double</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">averagePriceByPublisher</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="n">books</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">books</span><span class="p">.</span><span class="na">stream</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">collect</span><span class="p">(</span><span class="n">Collectors</span><span class="p">.</span><span class="na">groupingBy</span><span class="p">(</span><span class="n">Book</span><span class="p">::</span><span class="n">publisher</span><span class="p">,</span><span class="w"> </span><span class="n">Collectors</span><span class="p">.</span><span class="na">averagingInt</span><span class="p">(</span><span class="n">Book</span><span class="p">::</span><span class="n">price</span><span class="p">)));</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>4.6 の <code>summingInt</code> を <code>averagingInt</code> に替えます。平均なので、値の型は <code>Double</code> です。</p>
+</details>
+<h3 id="2">問題 2<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p>タグから書名を引ける索引を作る <code>titlesByTag</code> を書いてください。結果は、タグをキー、書名のリストを値とするマップです。</p>
+<details>
+<summary>解答例</summary>
+<!-- source: apps/java/src/test/java/ch04/ExercisesTest.java#titles-by-tag-test -->
+<div class="highlight"><pre><span></span><code><span class="nd">@Test</span>
+<span class="nd">@DisplayName</span><span class="p">(</span><span class="s">"タグから書名を引ける索引を作る"</span><span class="p">)</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">titlesByTag</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">Exercises</span><span class="p">.</span><span class="na">titlesByTag</span><span class="p">(</span><span class="n">BOOKS</span><span class="p">)).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"Java"</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"ラムダの森"</span><span class="p">,</span><span class="w"> </span><span class="s">"関数合成のレシピ"</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"入門"</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"ラムダの森"</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"理論"</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"再帰の庭"</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"Haskell"</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"再帰の庭"</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"設計"</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"関数合成のレシピ"</span><span class="p">)));</span>
+<span class="p">}</span>
+</code></pre></div>
+<!-- source: apps/java/src/main/java/ch04/Exercises.java#titles-by-tag -->
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="nf">titlesByTag</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="n">books</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">record</span> <span class="nc">Tagged</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">tag</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">title</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">books</span><span class="p">.</span><span class="na">stream</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">flatMap</span><span class="p">(</span><span class="n">book</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">tags</span><span class="p">().</span><span class="na">stream</span><span class="p">().</span><span class="na">map</span><span class="p">(</span><span class="n">tag</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Tagged</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">title</span><span class="p">())))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">collect</span><span class="p">(</span><span class="n">Collectors</span><span class="p">.</span><span class="na">groupingBy</span><span class="p">(</span>
+<span class="w">            </span><span class="nl">Tagged</span><span class="p">::</span><span class="n">tag</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Collectors</span><span class="p">.</span><span class="na">mapping</span><span class="p">(</span><span class="n">Tagged</span><span class="p">::</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">Collectors</span><span class="p">.</span><span class="na">toList</span><span class="p">())));</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>タグだけに広げると、書名が分からなくなります。そこで、タグと書名の組に広げてから分けます。組を表す record は、メソッドの中だけで使えます。</p>
+</details>
+<h2 id="413">4.13 実行方法<a class="headerlink" href="#413" title="Permanent link">&para;</a></h2>
+<p>リポジトリのルートで <code>nix develop .#&lt;環境名&gt;</code> を実行し、各言語のディレクトリに移動してテストします。</p>
+<div class="highlight"><pre><span></span><code>nix<span class="w"> </span>develop<span class="w"> </span>.#java<span class="w">     </span><span class="c1"># apps/java で    ./gradlew test --tests 'ch04.*'</span>
+nix<span class="w"> </span>develop<span class="w"> </span>.#kotlin<span class="w">   </span><span class="c1"># apps/kotlin で  ./gradlew test --tests 'ch04.*'</span>
+nix<span class="w"> </span>develop<span class="w"> </span>.#scala<span class="w">    </span><span class="c1"># apps/scala で   sbt testFull</span>
+nix<span class="w"> </span>develop<span class="w"> </span>.#haskell<span class="w">  </span><span class="c1"># apps/haskell で cabal update &amp;&amp; cabal test</span>
+nix<span class="w"> </span>develop<span class="w"> </span>.#clojure<span class="w">  </span><span class="c1"># apps/clojure で clojure -M:test</span>
+nix<span class="w"> </span>develop<span class="w"> </span>.#dotnet<span class="w">   </span><span class="c1"># apps/fsharp で  dotnet test --project tests</span>
+nix<span class="w"> </span>develop<span class="w"> </span>.#rust<span class="w">     </span><span class="c1"># apps/rust で    cargo test ch04</span>
+</code></pre></div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/k2works" target="_blank" rel="noopener" title="GitHub Repository/getting-started-fp-java" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js"></script>
+      
+        <script src="../../../assets/js/extra.js"></script>
+      
+        <script src="../../../assets/js/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
