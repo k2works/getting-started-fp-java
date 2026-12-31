@@ -89,6 +89,9 @@ nav:
       - Java による関数型プログラミング:
           - 目次: article/fp-java/index.md
           - 第 1 章 Hello、ラムダ式！: article/fp-java/ch01.md
+          - 第 2 章 コレクションを使う: article/fp-java/ch02.md
+          - 第 3 章 文字列、コンパレーター、フィルター: article/fp-java/ch03.md
+          - 第 4 章 データの変換: article/fp-java/ch04.md
           - 執筆計画: article/fp-java/writing-plan.md
   - リファレンス:
       - 概要: reference/index.md
