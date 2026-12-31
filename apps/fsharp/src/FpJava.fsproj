@@ -12,6 +12,9 @@
     <Compile Include="Ch04/Inventory.fs" />
     <Compile Include="Ch05/Design.fs" />
     <Compile Include="Ch06/Resources.fs" />
+    <Compile Include="Ch07/Laziness.fs" />
+    <Compile Include="Ch08/Recursion.fs" />
+    <Compile Include="Ch09/Shopping.fs" />
   </ItemGroup>
 
 </Project>
