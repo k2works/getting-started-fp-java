@@ -4,7 +4,7 @@ title: "Java による関数型プログラミング 執筆計画"
 description: "書籍『Java による関数型プログラミング 改訂 2 版』の章立てに沿い、Java を主役に Kotlin・Scala・Haskell・Clojure・F#・Rust を比較する全 13 章の連載の執筆計画"
 tags: [plan]
 status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-31T06:20:11Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-31T06:20:46Z }
 ---
 
 # Java による関数型プログラミング 執筆計画
@@ -347,8 +347,8 @@ Bolt 1 はウォーキングスケルトンです。第 1 章を 1 本通して�
 
 ## 11. 承認が必要なこと
 
-| # | 項目 | 計画での前提 |
-| :--- | :--- | :--- |
-| 1 | サンプルコードの扱い | 書籍のコードは載せず、自作の題材で書く |
-| 2 | 比較対象の言語（Kotlin と Rust は指定済み） | Kotlin・Scala・Haskell・Clojure・F#・Rust |
-| 3 | Bolt 1 での新規作成 | `apps/` の 7 プロジェクト、テスト用 CI、照合スクリプト、Kotlin 用の Nix 環境、JDK 25・Gradle 9・.NET 10 への変更 |
+| # | 項目 | 計画での前提 | 状況 |
+| :--- | :--- | :--- | :--- |
+| 1 | サンプルコードの扱い | 書籍のコードは載せず、自作の題材で書く | 承認済み（2026-12-31） |
+| 2 | 比較対象の言語 | Kotlin・Scala・Haskell・Clojure・F#・Rust | Kotlin と Rust は指定済み。ほかは確認待ち |
+| 3 | Bolt 1 での新規作成 | `apps/` の 7 プロジェクト、テスト用 CI、照合スクリプト、Kotlin 用の Nix 環境、JDK 25・Gradle 9・.NET 10 への変更 | 確認待ち（JDK 25 は指定済み） |
