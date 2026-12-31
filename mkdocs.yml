@@ -97,6 +97,8 @@ nav:
           - 第 7 章 遅延させる: article/fp-java/ch07.md
           - 第 8 章 再帰処理の最適化: article/fp-java/ch08.md
           - 第 9 章 ラムダ式で関数合成: article/fp-java/ch09.md
+          - 第 10 章 エラー処理: article/fp-java/ch10.md
+          - 第 11 章 関数型スタイルへのリファクタリング: article/fp-java/ch11.md
           - 執筆計画: article/fp-java/writing-plan.md
   - リファレンス:
       - 概要: reference/index.md

@@ -20,6 +20,8 @@ library
                       Ch07.Laziness
                       Ch08.Recursion
                       Ch09.Shopping
+                      Ch10.Lookup
+                      Ch11.Refactoring
 
 test-suite spec
     import:             shared
@@ -35,5 +37,7 @@ test-suite spec
                         Ch07.LazinessSpec
                         Ch08.RecursionSpec
                         Ch09.ShoppingSpec
+                        Ch10.LookupSpec
+                        Ch11.RefactoringSpec
     build-depends:      fp-java, directory, hspec ^>=2.11
     build-tool-depends: hspec-discover:hspec-discover ^>=2.11
