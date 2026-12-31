@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-31
+* **Update**: [Java による関数型プログラミング 執筆計画](/article/fp-java/writing-plan.md) の比較対象に Kotlin を加え、JDK を 25 に変更（claude-code/claude-opus-5-6）
 * **Creation**: [Java による関数型プログラミング 執筆計画](/article/fp-java/writing-plan.md) を作成（claude-code/claude-opus-5-6）
 
 ## 2026-12-27
