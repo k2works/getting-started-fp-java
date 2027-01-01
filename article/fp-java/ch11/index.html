@@ -16,7 +16,7 @@
         <link rel="prev" href="../ch10/">
       
       
-        <link rel="next" href="../writing-plan/">
+        <link rel="next" href="../ch12/">
       
       
         
@@ -2078,6 +2078,146 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章 関数型プログラミングのイディオム
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章 すべてをまとめて
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    付録 関数型インタフェースと構文の早見表
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    総合比較 Java と 6 つの関数型言語
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
     </li>
   
 
@@ -5382,7 +5522,7 @@
 <!-- source: apps/haskell/test/Ch11/RefactoringSpec.hs#pairs-use -->
 <div class="highlight"><pre><span></span><code><span class="nf">pairs</span><span class="w"> </span><span class="mi">5000</span><span class="w"> </span><span class="n">items</span><span class="w"> </span><span class="p">`</span><span class="n">shouldBe</span><span class="p">`</span><span class="w"> </span><span class="p">[(</span><span class="s">"ラムダの森"</span><span class="p">,</span><span class="w"> </span><span class="s">"再帰の庭"</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s">"遅延の海"</span><span class="p">,</span><span class="w"> </span><span class="s">"合成の丘"</span><span class="p">)]</span>
 </code></pre></div>
-<p><code>[ … | … ]</code> は <strong>リスト内包表記</strong> です。<code>|</code> の左に作りたいもの、右に「どこから取り出すか」と「条件」を書きます。<code>tails</code> は、先頭を 1 つずつ落としたリストを順に返すので、<code>first : rest</code> で「1 冊と、それより後ろの本」を取り出せます。添字は出てきません。</p>
+<p><code>[ … | … ]</code> は <strong>リスト内包表記</strong> です。<code>|</code> の左に作りたいもの、右に「どこから取り出すか」と「条件」を書きます。<code>tails</code> は、先頭を 1 つずつ落としたリストを順に返すので、<code>first : rest</code> で「1 冊と、それより後ろの本」を取り出せます。添え字は出てきません。</p>
 <h3 id="4">そのほかの 4 言語<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
 <details>
 <summary>Scala</summary>

@@ -2130,6 +2130,146 @@
   
   
     <li class="md-nav__item">
+      <a href="../ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章 関数型プログラミングのイディオム
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章 すべてをまとめて
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    付録 関数型インタフェースと構文の早見表
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    総合比較 Java と 6 つの関数型言語
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../writing-plan/" class="md-nav__link">
         
   
@@ -4959,7 +5099,7 @@
 <span class="w">        </span><span class="p">.</span><span class="na">toArray</span><span class="p">();</span>
 <span class="p">}</span>
 </code></pre></div>
-<p><code>Character::isDigit</code> は <code>static</code> メソッドへの参照です。<code>Book::title</code> のようなインスタンスメソッドへの参照と、書き方は同じです。どちらになるかはコンパイラが決めます。</p>
+<p><code>Character::isDigit</code> は <code>static</code> メソッドへの参照です。<code>Book::title</code> のようなインスタンスメソッドへの参照と、書き方は同じです。どちらになるかはコンパイラーが決めます。</p>
 <table>
 <thead>
 <tr>
@@ -5612,7 +5752,7 @@
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="mi">10</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>合計に足して 10 の倍数になる数を求めます。合計がすでに 10 の倍数のとき、<code>10 - 0</code> は 10 になってしまうので、もう一度 10 で割った余りを取ります。2 つ目のテストが、この場合を確かめています。</p>
+<p>合計に足して 10 の倍数になる数を求めます。合計がすでに 10 の倍数のとき、<code>10 - 0</code> は 10 になってしまうので、もう 1 度 10 で割った余りを取ります。2 つ目のテストが、この場合を確かめています。</p>
 </details>
 <h2 id="312">3.12 実行方法<a class="headerlink" href="#312" title="Permanent link">&para;</a></h2>
 <p>リポジトリのルートで <code>nix develop .#&lt;環境名&gt;</code> を実行し、各言語のディレクトリに移動してテストします。</p>

@@ -2163,6 +2163,146 @@
   
   
     <li class="md-nav__item">
+      <a href="../ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章 関数型プログラミングのイディオム
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章 すべてをまとめて
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    付録 関数型インタフェースと構文の早見表
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    総合比較 Java と 6 つの関数型言語
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../writing-plan/" class="md-nav__link">
         
   
@@ -5110,7 +5250,7 @@
 <span class="w">        </span><span class="p">.</span><span class="na">toList</span><span class="p">();</span>
 <span class="p">}</span>
 </code></pre></div>
-<p><code>dropWhile</code> は、条件が成り立つ <strong>間だけ</strong> 捨てます。一度でも成り立たなくなれば、その後は調べません。飛ばす行数が決まっているなら、<code>skip(2)</code> と書けます。</p>
+<p><code>dropWhile</code> は、条件が成り立つ <strong>間だけ</strong> 捨てます。1 度でも成り立たなくなれば、その後は調べません。飛ばす行数が決まっているなら、<code>skip(2)</code> と書けます。</p>
 <h3 id="_2">次の見出しで止める<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p>新刊は、次の見出しが出るまでの書名です。</p>
 <!-- source: apps/java/src/test/java/ch02/CatalogTest.java#new-releases-test -->
@@ -5196,7 +5336,7 @@
 <p>第 1 章では関数を引数で受け取りました。今度は関数を <strong>返して</strong> います。これも高階関数です。</p>
 <p>返されたラムダ式 <code>title -&gt; title.contains(keyword)</code> を見ると、<code>title</code> は引数ですが、<code>keyword</code> は引数ではありません。ラムダ式の外側、<code>containing</code> の引数を見ています。このように、書かれた場所の外側の変数を捕まえた関数を <strong>クロージャー</strong> と呼び、書かれた場所で変数の意味が決まる規則を <strong>レキシカルスコープ</strong> と呼びます。</p>
 <h3 id="_5">捕まえた変数は変えられない<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
-<p>Java のラムダ式が捕まえられるローカル変数は、<code>final</code> か、一度も代入し直していない（<strong>実質的に final</strong> の）変数だけです。合計を外の変数にためようとすると、コンパイルエラーになります。</p>
+<p>Java のラムダ式が捕まえられるローカル変数は、<code>final</code> か、1 度も代入し直していない（<strong>実質的に final</strong> の）変数だけです。合計を外の変数にためようとすると、コンパイルエラーになります。</p>
 <div class="highlight"><pre><span></span><code>error: local variables referenced from a lambda expression must be final or effectively final
 titles.forEach(title -&gt; total += title.length());
                         ^
@@ -5421,7 +5561,7 @@ titles.forEach(title -&gt; total += title.length());
 <span class="w">    </span><span class="p">(</span><span class="nb">str </span><span class="s">"見つかりました: "</span><span class="w"> </span><span class="nv">title</span><span class="p">)</span>
 <span class="w">    </span><span class="s">"該当なし"</span><span class="p">))</span>
 </code></pre></div>
-<p><code>filter</code> が何も返さなければ、<code>first</code> は <code>nil</code> を返します。<code>if-let</code> は「値があれば名前を付けて前者、<code>nil</code> なら後者」という分岐です。<code>Optional</code> に当たる型はなく、<code>nil</code> を受け取っても壊れない関数を組み合わせます。確認の忘れを教えてくれるコンパイラはないので、テストが頼りです。</p>
+<p><code>filter</code> が何も返さなければ、<code>first</code> は <code>nil</code> を返します。<code>if-let</code> は「値があれば名前を付けて前者、<code>nil</code> なら後者」という分岐です。<code>Optional</code> に当たる型はなく、<code>nil</code> を受け取っても壊れない関数を組み合わせます。確認の忘れを教えてくれるコンパイラーはないので、テストが頼りです。</p>
 <!-- source: apps/clojure/src/ch02/catalog.clj#join-labels -->
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">join-labels</span><span class="w"> </span><span class="p">[</span><span class="nv">titles</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="nf">str/join</span><span class="w"> </span><span class="s">"、"</span><span class="w"> </span><span class="p">(</span><span class="nb">map </span><span class="o">#</span><span class="p">(</span><span class="nb">str </span><span class="s">"『"</span><span class="w"> </span><span class="nv">%</span><span class="w"> </span><span class="s">"』"</span><span class="p">)</span><span class="w"> </span><span class="nv">titles</span><span class="p">)))</span>
@@ -5470,7 +5610,7 @@ titles.forEach(title -&gt; total += title.length());
 
 <span class="fm">assert_eq!</span><span class="p">(</span><span class="n">found</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">"ラムダの森"</span><span class="p">,</span><span class="w"> </span><span class="s">"はじめてのラムダ式"</span><span class="p">]);</span>
 </code></pre></div>
-<p>返す型の <code>impl Fn(&amp;str) -&gt; bool</code> は「この形で呼べる何か」を表します。<code>move</code> は、捕まえる変数をクロージャーに移す指定です。<code>keyword</code> は借りた文字列なので、返した関数は元の文字列より長く生きられません。これはコンパイラが検査します。</p>
+<p>返す型の <code>impl Fn(&amp;str) -&gt; bool</code> は「この形で呼べる何か」を表します。<code>move</code> は、捕まえる変数をクロージャーに移す指定です。<code>keyword</code> は借りた文字列なので、返した関数は元の文字列より長く生きられません。これはコンパイラーが検査します。</p>
 <!-- source: apps/rust/src/ch02.rs#describe-first -->
 <div class="highlight"><pre><span></span><code><span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">describe_first</span><span class="p">(</span><span class="n">titles</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="o">&amp;</span><span class="kt">str</span><span class="p">],</span><span class="w"> </span><span class="n">prefix</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">titles</span>
@@ -5490,7 +5630,7 @@ titles.forEach(title -&gt; total += title.length());
 <span class="w">        </span><span class="p">.</span><span class="n">join</span><span class="p">(</span><span class="s">"、"</span><span class="p">)</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>イテレータを <code>collect</code> で <code>Vec</code> にまとめてから <code>join</code> します。「開く、変換する、閉じる」という流れは、7 言語の中で最も Java に近い形です。</p>
+<p>イテレーターを <code>collect</code> で <code>Vec</code> にまとめてから <code>join</code> します。「開く、変換する、閉じる」という流れは、7 言語の中で最も Java に近い形です。</p>
 </details>
 <h2 id="210">2.10 比較から見えること<a class="headerlink" href="#210" title="Permanent link">&para;</a></h2>
 <h3 id="_9">条件を作る関数<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>

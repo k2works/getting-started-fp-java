@@ -2074,6 +2074,146 @@
   
   
     <li class="md-nav__item">
+      <a href="../ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章 関数型プログラミングのイディオム
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章 すべてをまとめて
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    付録 関数型インタフェースと構文の早見表
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    総合比較 Java と 6 つの関数型言語
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../writing-plan/" class="md-nav__link">
         
   
@@ -5569,7 +5709,7 @@ class MailAndPush implements MailNotice, PushNotice {}
 </tr>
 </tbody>
 </table>
-<p>Java の <code>andThen</code> は、関数型インタフェースごとに用意されたメソッドです。そのため、<code>Pricing::memberDiscount</code> に直接 <code>.andThen</code> とは書けません。メソッド参照は、受け皿の型が決まって初めて <code>IntUnaryOperator</code> になるからです。型の付いた変数や引数に、一度入れる必要があります。</p>
+<p>Java の <code>andThen</code> は、関数型インタフェースごとに用意されたメソッドです。そのため、<code>Pricing::memberDiscount</code> に直接 <code>.andThen</code> とは書けません。メソッド参照は、受け皿の型が決まって初めて <code>IntUnaryOperator</code> になるからです。型の付いた変数や引数に、1 度入れる必要があります。</p>
 <h3 id="_6">実装を持つインタフェース<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <p>Kotlin と Rust にもデフォルト実装を持つインタフェース（Rust ではトレイト）があり、Scala のトレイトも同じ役割を持ちます。Haskell の型クラスにもデフォルト実装があります。Java のデフォルトメソッドは、すでに公開したインタフェースに <code>forEach</code> や <code>stream</code> を加えても、既存の実装クラスが壊れないようにするために入りました。</p>
 <h3 id="java">Java での指針<a class="headerlink" href="#java" title="Permanent link">&para;</a></h3>

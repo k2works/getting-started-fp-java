@@ -1904,10 +1904,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#1_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        遅延する列をもう一度使えるか
+        遅延する列をもう 1 度使えるか
       
     </span>
   </a>
@@ -1954,7 +1954,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1_2" class="md-nav__link">
+  <a href="#1_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         問題 1
@@ -2120,6 +2120,146 @@
     
   
     第 11 章 関数型スタイルへのリファクタリング
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章 関数型プログラミングのイディオム
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章 すべてをまとめて
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    付録 関数型インタフェースと構文の早見表
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    総合比較 Java と 6 つの関数型言語
   
 
     
@@ -5215,7 +5355,7 @@
 <span class="w">    </span><span class="n">assertThatThrownBy</span><span class="p">(()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">dates</span><span class="p">.</span><span class="na">limit</span><span class="p">(</span><span class="mi">3</span><span class="p">)).</span><span class="na">isInstanceOf</span><span class="p">(</span><span class="n">IllegalStateException</span><span class="p">.</span><span class="na">class</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>同じ Stream を 2 度使うと、実行時に例外が起きます。もう一度使うときは、<code>Deliveries.dates(…)</code> を呼んで作り直します。メソッドの引数で受け取るなら、<code>Stream</code> ではなく <code>Supplier&lt;Stream&lt;T&gt;&gt;</code> にすれば、受け取った側が何度でも作れます。</p>
+<p>同じ Stream を 2 度使うと、実行時に例外が起きます。もう 1 度使うときは、<code>Deliveries.dates(…)</code> を呼んで作り直します。メソッドの引数で受け取るなら、<code>Stream</code> ではなく <code>Supplier&lt;Stream&lt;T&gt;&gt;</code> にすれば、受け取った側が何度でも作れます。</p>
 <h2 id="75-stream-gatherers">7.5 補足: Stream Gatherers<a class="headerlink" href="#75-stream-gatherers" title="Permanent link">&para;</a></h2>
 <p>書籍が対象とする Java には、中間操作を自分で加える仕組みがありませんでした。Java 24 で正式版になった <strong>Stream Gatherers</strong> は、終端操作の <code>collect</code> に当たるものを、中間操作に用意します。</p>
 <p>次の配本までの日数を求めます。隣り合う 2 つの日付が必要なので、<code>map</code> だけでは書けません。</p>
@@ -5259,7 +5399,7 @@
 
 <span class="nf">recommendations</span><span class="w"> </span><span class="p">(</span><span class="n">bookPage</span><span class="w"> </span><span class="p">(</span><span class="n">const</span><span class="w"> </span><span class="p">[</span><span class="s">"再帰の庭"</span><span class="p">])</span><span class="w"> </span><span class="s">"ラムダの森"</span><span class="p">)</span><span class="w"> </span><span class="p">`</span><span class="n">shouldBe</span><span class="p">`</span><span class="w"> </span><span class="p">[</span><span class="s">"再帰の庭"</span><span class="p">]</span>
 </code></pre></div>
-<p>遅延のための記述がどこにもありません。Haskell では、値は <strong>必要になるまで計算されない</strong> のが既定だからです。テストでは、おすすめを準備する関数の代わりに <code>error</code> を渡しています。書名だけを使う間は、この <code>error</code> は実行されません。一度計算した値は、同じ <code>page</code> を使う限り再利用されます。</p>
+<p>遅延のための記述がどこにもありません。Haskell では、値は <strong>必要になるまで計算されない</strong> のが既定だからです。テストでは、おすすめを準備する関数の代わりに <code>error</code> を渡しています。書名だけを使う間は、この <code>error</code> は実行されません。1 度計算した値は、同じ <code>page</code> を使う限り再利用されます。</p>
 <!-- source: apps/haskell/src/Ch07/Laziness.hs#ship -->
 <div class="highlight"><pre><span></span><code><span class="nf">canShip</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">Bool</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Bool</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Bool</span>
 <span class="nf">canShip</span><span class="w"> </span><span class="n">inStock</span><span class="w"> </span><span class="n">deliverable</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="n">inStock</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">deliverable</span>
@@ -5559,13 +5699,13 @@
 </tbody>
 </table>
 <p>既定で遅延する Haskell では、「いつ計算されるか」がコードから読み取りにくく、計算の予約がメモリーにたまることもあります。既定ですぐ計算し、必要な場所だけを遅延させるほかの言語は、実行の順番を追いやすくなります。どちらが優れているかではなく、何を既定にするかの違いです。</p>
-<h3 id="_8">遅延する列をもう一度使えるか<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<h3 id="1_2">遅延する列をもう 1 度使えるか<a class="headerlink" href="#1_2" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">言語</th>
 <th style="text-align: left;">遅延する列</th>
-<th style="text-align: left;">もう一度使うと</th>
+<th style="text-align: left;">もう 1 度使うと</th>
 </tr>
 </thead>
 <tbody>
@@ -5624,7 +5764,7 @@
 </ul>
 <p>次の第 8 章でも、「次に何をするか」を関数で表します。今度はそれを使って、深い <strong>再帰</strong> でもスタックがあふれないようにします。</p>
 <h2 id="79">7.9 演習問題<a class="headerlink" href="#79" title="Permanent link">&para;</a></h2>
-<h3 id="1_2">問題 1<a class="headerlink" href="#1_2" title="Permanent link">&para;</a></h3>
+<h3 id="1_3">問題 1<a class="headerlink" href="#1_3" title="Permanent link">&para;</a></h3>
 <p><code>Lazy</code> を取り出さないまま変換し、新しい <code>Lazy</code> を返す <code>map</code> を書いてください。</p>
 <details>
 <summary>解答例</summary>

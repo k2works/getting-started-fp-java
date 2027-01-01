@@ -2096,6 +2096,146 @@
   
   
     <li class="md-nav__item">
+      <a href="../ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章 関数型プログラミングのイディオム
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章 すべてをまとめて
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    付録 関数型インタフェースと構文の早見表
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    総合比較 Java と 6 つの関数型言語
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../writing-plan/" class="md-nav__link">
         
   
@@ -5250,7 +5390,7 @@
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">countByTag</span><span class="p">(</span><span class="n">books</span><span class="p">:</span><span class="w"> </span><span class="nc">List</span><span class="p">[</span><span class="nc">Book</span><span class="p">]):</span><span class="w"> </span><span class="nc">Map</span><span class="p">[</span><span class="nc">String</span><span class="p">,</span><span class="w"> </span><span class="nc">Int</span><span class="p">]</span><span class="w"> </span><span class="o">=</span>
 <span class="w">  </span><span class="n">books</span><span class="p">.</span><span class="n">flatMap</span><span class="p">(</span><span class="n">_</span><span class="p">.</span><span class="n">tags</span><span class="p">).</span><span class="n">groupMapReduce</span><span class="p">(</span><span class="n">identity</span><span class="p">)(</span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)(</span><span class="n">_</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">_</span><span class="p">)</span>
 </code></pre></div>
-<p><code>groupMapReduce</code> は、「分ける、変える、合わせる」を一度に行います。タグ自身で分け、1 に変え、足し合わせます。</p>
+<p><code>groupMapReduce</code> は、「分ける、変える、合わせる」を 1 度に行います。タグ自身で分け、1 に変え、足し合わせます。</p>
 <!-- source: apps/scala/src/main/scala/ch04/Inventory.scala#expensive -->
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">expensiveTitlesByPublisher</span><span class="p">(</span><span class="n">books</span><span class="p">:</span><span class="w"> </span><span class="nc">List</span><span class="p">[</span><span class="nc">Book</span><span class="p">]):</span><span class="w"> </span><span class="nc">Map</span><span class="p">[</span><span class="nc">String</span><span class="p">,</span><span class="w"> </span><span class="nc">List</span><span class="p">[</span><span class="nc">String</span><span class="p">]]</span><span class="w"> </span><span class="o">=</span>
 <span class="w">  </span><span class="n">books</span>
@@ -5383,7 +5523,7 @@
 <span class="w">        </span><span class="p">})</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>イテレータの <code>reduce</code> は <code>Option</code> を返します。</p>
+<p>イテレーターの <code>reduce</code> は <code>Option</code> を返します。</p>
 </details>
 <h2 id="410">4.10 比較から見えること<a class="headerlink" href="#410" title="Permanent link">&para;</a></h2>
 <h3 id="_2">部品の対応<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
