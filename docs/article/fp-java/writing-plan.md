@@ -4,7 +4,7 @@ title: "Java による関数型プログラミング 執筆計画"
 description: "書籍『Java による関数型プログラミング 改訂 2 版』の章立てに沿い、Java を主役に Kotlin・Scala・Haskell・Clojure・F#・Rust を比較する全 13 章の連載の執筆計画"
 tags: [plan]
 status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-31T08:03:54Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-31T12:23:16Z }
 ---
 
 # Java による関数型プログラミング 執筆計画
@@ -20,7 +20,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-31T08:03:54Z }
 | 主軸 | 書籍の目次（全 13 章と付録 A・B）と Java の実装 |
 | 比較対象 | Kotlin・Scala・Haskell・Clojure・F#・Rust の 6 言語 |
 | 記事 | 16 本（目次 1、章 13、付録 1、総合比較 1） |
-| 1 章の規模 | 600〜900 行（Java 6 割、比較 3 割、まとめと演習 1 割） |
+| 1 章の規模 | 650〜1,050 行（当初の目安は 600〜900 行。7 言語分のコードが行数の半分以上を占めるため、実績に合わせて改めた） |
 | サンプルコード | `apps/java`・`apps/kotlin`・`apps/scala`・`apps/haskell`・`apps/clojure`・`apps/fsharp`・`apps/rust` |
 | 参考にする構成 | [grokkingfp-excersice](https://k2works.github.io/grokkingfp-excersice/) の言語別記事と 12 言語統合比較 |
 
@@ -86,7 +86,7 @@ grokkingfp の連載は Option・Either・IO などの **概念** を軸に、12
 | Haskell | GHC 9.12、cabal 3.18 | Hspec | `containers`、並列の章だけ `async` |
 | Clojure | Clojure CLI 1.12 | `clojure.test` | 標準ライブラリだけ |
 | F# | .NET 10 SDK | xUnit | 標準ライブラリだけ |
-| Rust | Rust 1.99（edition 2024） | 標準の `cargo test` | 標準ライブラリを優先し、並列の章だけ `rayon` |
+| Rust | Rust 1.99（edition 2024） | 標準の `cargo test` | 標準ライブラリだけ（並列の章も `thread::scope` で書いた） |
 
 - 版は `flake.lock` が固定している nixpkgs で確認した値です（.NET を除く）。テストライブラリの版は Bolt 1 で最新の安定版を確かめて固定します
 - `ops/nix/environments/dotnet/shell.nix` の `dotnet-sdk` は 8.0 系で、.NET 8 は 2026 年 11 月にサポートが終わっています。Bolt 1 で `dotnet-sdk_10` に変えます
@@ -329,8 +329,8 @@ b5 --> b6
 | 2 | 第 2〜4 章（データを扱う） | 章の完了条件。第 1 章の指摘を型に反映 | 完了（2026-12-31） |
 | 3 | 第 5〜6 章（設計とリソース） | 章の完了条件 | 完了（2026-12-31） |
 | 4 | 第 7〜9 章（遅延・再帰・合成） | 章の完了条件。並列のテストが安定して通る | 完了（2026-12-31） |
-| 5 | 第 10〜11 章（エラー処理・リファクタリング） | 章の完了条件 | 確認待ち |
-| 6 | 第 12〜13 章、付録、総合比較、全体レビュー | 全記事の公開と、重要度の高い指摘への対応 | 未着手 |
+| 5 | 第 10〜11 章（エラー処理・リファクタリング） | 章の完了条件 | 完了（2026-12-31） |
+| 6 | 第 12〜13 章、付録、総合比較、全体レビュー | 全記事の公開と、重要度の高い指摘への対応 | 確認待ち |
 
 Bolt 1 はウォーキングスケルトンです。第 1 章を 1 本通して、分量・比較の深さ・章の型を確かめ、ここで直してから残りを進めます。各 Bolt の終わりに確認を受け、次へ進みます。
 

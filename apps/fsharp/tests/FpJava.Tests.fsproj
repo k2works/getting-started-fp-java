@@ -19,6 +19,8 @@
     <Compile Include="Ch09/ShoppingTests.fs" />
     <Compile Include="Ch10/LookupTests.fs" />
     <Compile Include="Ch11/RefactoringTests.fs" />
+    <Compile Include="Ch12/IdiomsTests.fs" />
+    <Compile Include="Ch13/ReportTests.fs" />
   </ItemGroup>
 
   <ItemGroup>

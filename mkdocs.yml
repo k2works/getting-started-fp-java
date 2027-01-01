@@ -99,6 +99,10 @@ nav:
           - 第 9 章 ラムダ式で関数合成: article/fp-java/ch09.md
           - 第 10 章 エラー処理: article/fp-java/ch10.md
           - 第 11 章 関数型スタイルへのリファクタリング: article/fp-java/ch11.md
+          - 第 12 章 関数型プログラミングのイディオム: article/fp-java/ch12.md
+          - 第 13 章 すべてをまとめて: article/fp-java/ch13.md
+          - 付録 関数型インタフェースと構文の早見表: article/fp-java/appendix.md
+          - 総合比較 Java と 6 つの関数型言語: article/fp-java/comparison.md
           - 執筆計画: article/fp-java/writing-plan.md
   - リファレンス:
       - 概要: reference/index.md
